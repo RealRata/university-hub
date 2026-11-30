@@ -110,6 +110,7 @@
     }
 
     .file-status { min-width: 0; color: var(--muted); font-size: 12px; }
+    .date-format-hint { display:block; margin-top:5px; color:var(--soft); font-size:10px; }
     .file-status strong { color: #43536b; font-weight: 650; }
     .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
 
@@ -355,13 +356,15 @@ html body > main.app-shell .metrics { grid-template-columns:repeat(4,minmax(0,1f
       </div>
       <div class="header-actions">
         <a class="button button-quiet" href="../">← Centro de herramientas</a><a class="button button-quiet" href="cpp.html">Ruta de C++</a><button class="button button-quiet" id="sampleButton" type="button">Ver datos de ejemplo</button>
+        <button class="button button-quiet" id="backupButton" type="button">Guardar respaldo</button>
         <button class="button button-primary" id="openButton" type="button"><span aria-hidden="true">＋</span> Cargar datos</button>
         <input class="visually-hidden" id="fileInput" type="file" accept=".xlsx,.csv,text/csv">
+        <input class="visually-hidden" id="restoreInput" type="file" accept=".json,application/json">
       </div>
     </header>
 
     <section class="toolbar" aria-label="Filtros y archivo">
-      <div class="file-status" id="fileStatus" aria-live="polite"><strong>Sin archivo seleccionado</strong> · selecciona Excel o CSV para empezar</div>
+      <div><div class="file-status" id="fileStatus" aria-live="polite"><strong>Sin archivo seleccionado</strong> · selecciona Excel o CSV para empezar</div><small class="date-format-hint">Fechas numéricas ambiguas: se interpretan como día/mes/año (formato México).</small></div>
       <div class="filter-bar">
         <label class="visually-hidden" for="periodType">Agrupar el periodo por</label>
         <select id="periodType" disabled>
@@ -468,6 +471,7 @@ html body > main.app-shell .metrics { grid-template-columns:repeat(4,minmax(0,1f
     const $ = (selector) => document.querySelector(selector);
     const NS = "http://www.w3.org/2000/svg";
     const state = { movements: [], skipped: 0, fileName: "" };
+    const BACKUP_KEY = "realrata-finanzas-backup-v1";
     const XLSX_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
     const REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 
@@ -528,8 +532,9 @@ html body > main.app-shell .metrics { grid-template-columns:repeat(4,minmax(0,1f
         if (year < 100) year += year < 50 ? 2000 : 1900;
         if (first > 12) return validDate(year, second, first, raw);
         if (second > 12) return validDate(year, first, second, raw);
-        // Ambiguous numeric dates default to month/day, matching common spreadsheet exports.
-        return validDate(year, first, second, raw);
+        // En México se prioriza DD/MM/AAAA cuando ambos valores son <= 12.
+        // Si el segundo valor supera 12, se interpreta como MM/DD/AAAA.
+        return validDate(year, second, first, raw);
       }
       const parsed = new Date(raw);
       if (!Number.isNaN(parsed.valueOf())) return parsed;
@@ -819,6 +824,8 @@ html body > main.app-shell .metrics { grid-template-columns:repeat(4,minmax(0,1f
       state.movements = result.movements;
       state.skipped = result.skipped;
       state.fileName = fileName;
+      try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ version: 1, fileName, skipped: result.skipped, savedAt: new Date().toISOString(), movements: result.movements.map((item) => ({ ...item, date: item.date.toISOString() })) })); }
+      catch (error) { console.warn("No fue posible guardar el respaldo local.", error); }
       $("#fileStatus").replaceChildren();
       const name = document.createElement("strong");
       name.textContent = fileName;
@@ -1111,6 +1118,29 @@ html body > main.app-shell .metrics { grid-template-columns:repeat(4,minmax(0,1f
     }
 
     $("#openButton").addEventListener("click", () => $("#fileInput").click());
+    $("#backupButton").addEventListener("click", () => {
+      if (!state.movements.length) { showError("Primero carga un archivo o los datos de ejemplo para generar un respaldo."); return; }
+      const backup = { app: "RealRata Finanzas", version: 1, exportedAt: new Date().toISOString(), fileName: state.fileName, skipped: state.skipped, movements: state.movements.map((item) => ({ ...item, date: item.date.toISOString() })) };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob); const link = document.createElement("a");
+      link.href = url; link.download = "realrata-finanzas-respaldo.json"; link.click(); URL.revokeObjectURL(url);
+    });
+    $("#restoreInput").addEventListener("change", async (event) => {
+      const file = event.target.files?.[0]; if (!file) return;
+      try {
+        const backup = JSON.parse(await file.text());
+        if (!backup || !Array.isArray(backup.movements) || !backup.movements.length) throw new Error("El respaldo no contiene movimientos válidos.");
+        const movements = backup.movements.map((item) => {
+          const date = new Date(item.date), amount = Number(item.amount);
+          if (Number.isNaN(date.valueOf()) || !Number.isFinite(amount)) throw new Error("El respaldo contiene una fecha o monto no válido.");
+          return { date, amount, kind: String(item.kind || ""), category: String(item.category || ""), description: String(item.description || ""), method: String(item.method || "") };
+        });
+        loadData({ movements, skipped: Number(backup.skipped) || 0 }, file.name);
+      } catch (error) { showError(error instanceof Error ? error.message : "No se pudo restaurar el respaldo."); }
+      finally { event.target.value = ""; }
+    });
+    const restoreButton = document.createElement("button"); restoreButton.type = "button"; restoreButton.className = "button button-quiet"; restoreButton.textContent = "Restaurar respaldo";
+    restoreButton.addEventListener("click", () => $("#restoreInput").click()); $("#backupButton").insertAdjacentElement("afterend", restoreButton);
     $("#fileInput").addEventListener("change", async (event) => {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -1173,6 +1203,13 @@ html body > main.app-shell .metrics { grid-template-columns:repeat(4,minmax(0,1f
       }
     });
 
+    try {
+      const saved = JSON.parse(localStorage.getItem(BACKUP_KEY) || "null");
+      if (saved && Array.isArray(saved.movements) && saved.movements.length) {
+        const movements = saved.movements.map((item) => ({ ...item, date: new Date(item.date), amount: Number(item.amount) })).filter((item) => !Number.isNaN(item.date.valueOf()) && Number.isFinite(item.amount));
+        if (movements.length) loadData({ movements, skipped: Number(saved.skipped) || 0 }, saved.fileName || "Respaldo local");
+      }
+    } catch (error) { console.warn("No fue posible recuperar el respaldo local.", error); }
     render();
   </script>
 </body>
