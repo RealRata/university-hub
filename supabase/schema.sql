@@ -13,3 +13,4 @@ drop policy if exists "Users can insert their own app data" on public.app_sync;
 create policy "Users can insert their own app data" on public.app_sync for insert to authenticated with check(auth.uid()=user_id);
 drop policy if exists "Users can update their own app data" on public.app_sync;
 create policy "Users can update their own app data" on public.app_sync for update to authenticated using(auth.uid()=user_id) with check(auth.uid()=user_id);
+grant select, insert, update on table public.app_sync to authenticated;
