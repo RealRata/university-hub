@@ -262,3 +262,25 @@ html body:has(.rr-sidebar) :where(.topbar,.page-header,.section-header){
   color:#edf0f7!important;
   border-color:#30394a!important;
 }
+
+
+/* FIX: el analizador financiero usa main.app-shell; desplazar el contenedor completo,
+   no solo sus elementos internos, para que el sidebar no tape el contenido. */
+html body:has(> .workspace-sidebar.rr-sidebar) > main.app-shell{
+  display:block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:calc(100% - 230px)!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0 0 0 230px!important;
+  padding:28px 32px 42px!important;
+  transform:none!important;
+}
+@media(max-width:760px){
+  html body:has(> .workspace-sidebar.rr-sidebar) > main.app-shell{
+    width:calc(100% - 210px)!important;
+    margin-left:210px!important;
+    padding:18px 14px 30px!important;
+  }
+}
