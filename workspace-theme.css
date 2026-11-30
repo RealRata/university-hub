@@ -179,3 +179,45 @@ html body:has(.rr-sidebar) :where(button,.button,.primary){
  html body:has(.rr-sidebar) main#inicio{width:calc(100% - 210px)!important;margin-left:210px!important}
  html body:has(.rr-sidebar) .app-shell{padding:18px 14px 30px!important}
 }
+
+
+/* IDENTIDAD VISUAL ÚNICA — tipografía y fondo compartidos */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --rr-font:'Inter',Arial,sans-serif;
+  --rr-bg:#10131b;
+  --rr-panel:#1b2230;
+  --rr-panel2:#202a39;
+  --rr-text:#edf0f7;
+  --rr-muted:#a0a9ba;
+  --rr-line:#30394a;
+}
+html,html body,html body *{
+  font-family:var(--rr-font)!important;
+}
+html,html body{
+  min-height:100%!important;
+  background-color:var(--rr-bg)!important;
+  color:var(--rr-text)!important;
+}
+html body:has(.rr-sidebar),
+html body:has(.rr-sidebar) main,
+html body:has(.rr-sidebar) main#inicio,
+html body:has(.rr-sidebar) .app-shell,
+html body:has(.rr-sidebar) .workspace,
+html body:has(.rr-sidebar) .content,
+html body:has(.rr-sidebar) .main-content,
+html body:has(.rr-sidebar) .page-content{
+  background-color:var(--rr-bg)!important;
+  color:var(--rr-text)!important;
+}
+html body:has(.rr-sidebar) :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,li,a,button,input,select,textarea){
+  font-family:var(--rr-font)!important;
+}
+html body:has(.rr-sidebar) :where(.panel,.card,.metric,.toolbar,.table-panel,.stats article,.subject-card,.career-card,.section,.data-calculator,.today-panel,.work-hero){
+  background-color:var(--rr-panel)!important;
+  color:var(--rr-text)!important;
+}
+html body:has(.rr-sidebar) :where(.muted,.subtitle,.description,.hint,.helper-text,.metric-label,.metric-hint){
+  color:var(--rr-muted)!important;
+}
