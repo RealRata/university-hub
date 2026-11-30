@@ -221,3 +221,44 @@ html body:has(.rr-sidebar) :where(.panel,.card,.metric,.toolbar,.table-panel,.st
 html body:has(.rr-sidebar) :where(.muted,.subtitle,.description,.hint,.helper-text,.metric-label,.metric-hint){
   color:var(--rr-muted)!important;
 }
+
+
+/* Sobrescritura estricta para que las tres aplicaciones compartan fondo y fuente */
+html body:has(.rr-sidebar),
+html body:has(.rr-sidebar) #root,
+html body:has(.rr-sidebar) .app,
+html body:has(.rr-sidebar) .app-shell,
+html body:has(.rr-sidebar) main,
+html body:has(.rr-sidebar) main#inicio,
+html body:has(.rr-sidebar) .main,
+html body:has(.rr-sidebar) .main-content,
+html body:has(.rr-sidebar) .content,
+html body:has(.rr-sidebar) .content-area,
+html body:has(.rr-sidebar) .page,
+html body:has(.rr-sidebar) .page-content,
+html body:has(.rr-sidebar) .container,
+html body:has(.rr-sidebar) .workspace{
+  background:#10131b!important;
+  background-image:none!important;
+  color:#edf0f7!important;
+}
+html body:has(.rr-sidebar),
+html body:has(.rr-sidebar) *{
+  font-family:'Inter',Arial,sans-serif!important;
+}
+html body:has(.rr-sidebar) :where(h1,h2,h3,h4,h5,h6,p,li,label,button,input,select,textarea){
+  font-family:'Inter',Arial,sans-serif!important;
+}
+html body:has(.rr-sidebar) :where(.panel,.card,.metric,.toolbar,.table-panel,.stats article,.subject-card,.career-card,.section,.data-calculator,.today-panel,.work-hero,.getting-started){
+  background:#1b2230!important;
+  background-image:none!important;
+  color:#edf0f7!important;
+  border-color:#30394a!important;
+  box-shadow:none!important;
+}
+html body:has(.rr-sidebar) :where(.topbar,.page-header,.section-header){
+  background:#1b2230!important;
+  background-image:none!important;
+  color:#edf0f7!important;
+  border-color:#30394a!important;
+}
