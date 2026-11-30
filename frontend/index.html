@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>University Hub</title>
 <link rel="stylesheet" href="styles.css?v=20261125-13">
+<style id="realrata-shared-workspace">
+.global-workspace-nav{position:fixed;top:0;left:235px;right:0;height:56px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 26px;background:rgba(16,19,27,.96);border-bottom:1px solid #30394a;color:#edf0f7;font:13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;box-sizing:border-box;backdrop-filter:blur(16px)}
+.global-workspace-nav a{color:#c4cbd6;text-decoration:none}.global-workspace-nav a:hover{color:#9ad8c5}
+.workspace-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.workspace-brand small{display:block;color:#8d99aa;font-size:9px;letter-spacing:1.8px;margin-top:3px}
+.workspace-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#b6e4d4,#7faeaa);color:#14201f;font-weight:900}
+.workspace-links{display:flex;align-items:center;gap:clamp(10px,2vw,24px);white-space:nowrap}
+.workspace-links a{font-size:12px}
+@media(max-width:760px){.global-workspace-nav{left:0!important;height:auto;min-height:56px;padding:9px 12px;align-items:flex-start;flex-direction:column;gap:8px}.workspace-links{width:100%;overflow-x:auto;padding-bottom:3px;gap:17px}.workspace-links a{font-size:11px;flex:none}}
+
+.global-workspace-nav{left:235px}main{padding-top:56px}
+@media(max-width:760px){.global-workspace-nav{left:0}main{padding-top:86px}}
+</style>
 </head>
 <body class="dark">
 <aside class="sidebar">
@@ -22,6 +35,14 @@
   <div class="side-bottom"><p>Tu semestre, en orden.</p><small>Un espacio para avanzar a tu ritmo.</small></div>
 </aside>
 <main>
+<nav class="global-workspace-nav" aria-label="Centro RealRata">
+  <a class="workspace-brand" href="../"><span class="workspace-mark">R</span><span>REALRATA <small>WORKSPACE</small></span></a>
+  <div class="workspace-links">
+    <a href="../">Centro</a><a href="../frontend/">University Hub</a>
+    <a href="https://realrata.github.io/mi-camino-en-ciencia-de-datos/" target="_blank" rel="noopener">Ciencia de Datos</a>
+    <a href="../finanzas/">Analizador de gastos</a>
+  </div>
+</nav>
   <header><span>Mi espacio / <b id="crumb">Panel general</b></span><div class="header-actions"><label class="profile-picker"><small>PERFIL ACTIVO</small><select id="profile-select" aria-label="Seleccionar perfil"></select></label><button id="create-profile" class="primary">＋ Nuevo perfil</button><button id="theme" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button></div></header>
   <div class="content">
     <div class="welcome">
