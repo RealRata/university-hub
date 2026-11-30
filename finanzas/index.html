@@ -256,16 +256,17 @@ button.button-quiet{background:#202a39!important;color:#dce3ed!important;border-
 @media(max-width:760px){body{padding-top:94px}.app-shell{padding:16px 12px 30px}}
 </style>
 <script>if(new URLSearchParams(location.search).has('embedded'))document.documentElement.classList.add('embedded-app');</script><style>html.embedded-app .global-workspace-nav{display:none!important}html.embedded-app body{padding-top:0!important}</style>
-<link rel="stylesheet" href="../workspace-theme.css?v=20261130">\n</head>
-<body>\n<aside class="workspace-sidebar" aria-label="Navegación RealRata" style="position:fixed;inset:0 auto 0 0;width:230px;padding:22px 14px;display:flex;flex-direction:column;gap:18px;background:#171e29;border-right:1px solid #30394a;z-index:1000">
-  <a class="workspace-brand" href="../" style="padding:0 8px;color:#edf0f7;text-decoration:none"><span class="workspace-mark">R</span><span>REALRATA<small>WORKSPACE</small></span></a>
-  <div style="padding:8px 10px;color:#8995a8;font-size:10px;font-weight:700;letter-spacing:1.4px">APLICACIONES</div>
-  <nav style="display:grid;gap:6px">
-    <a href="../frontend/" style="display:block;padding:11px 12px;border-radius:9px;text-decoration:none">▦ University Hub</a>
-    <a href="https://realrata.github.io/mi-camino-en-ciencia-de-datos/" style="display:block;padding:11px 12px;border-radius:9px;text-decoration:none">⌘ Ciencia de Datos</a>
-    <a href="./" aria-current="page" style="display:block;padding:11px 12px;border-radius:9px;background:#243b38;color:#9ad8c5;text-decoration:none">▤ Analizador de gastos</a>
+<link rel="stylesheet" href="../workspace-theme.css?v=20261130-2">\n</head>
+<body>\n<aside class="workspace-sidebar rr-sidebar" aria-label="Navegación RealRata">
+  <a class="rr-brand" href="../" target="_top"><span class="rr-mark">R</span><span>REALRATA<small>WORKSPACE</small></span></a>
+  <div class="rr-app-name">ANALIZADOR FINANCIERO</div>
+  <div class="rr-switcher-label">APLICACIONES</div>
+  <nav class="rr-app-switcher" aria-label="Cambiar de aplicación">
+    <a href="..#university" target="_top" >▦ <span>University Hub</span></a>
+    <a href="https://realrata.github.io/university-hub/#data" target="_top" >⌘ <span>Ciencia de Datos</span></a>
+    <a href="..#finance" target="_top" aria-current="page">▤ <span>Analizador de gastos</span></a>
   </nav>
-  <div style="margin-top:auto;padding:10px;color:#8995a8;font-size:11px;line-height:1.6">Un solo espacio para estudiar, analizar y organizar.</div>
+  <div class="rr-sidebar-note">Un solo espacio para estudiar, analizar y organizar.</div>
 </aside>
 
 <nav class="global-workspace-nav" aria-label="Centro RealRata">
