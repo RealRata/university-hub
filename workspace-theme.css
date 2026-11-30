@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 /* REALRATA — estructura común para las tres aplicaciones */
 :root{color-scheme:dark;--rr-bg:#10131b;--rr-panel:#1b2230;--rr-panel2:#202a39;--rr-text:#edf0f7;--rr-muted:#a0a9ba;--rr-line:#30394a;--rr-mint:#9ad8c5;--rr-mint-soft:#243b38;--rr-blue:#9ab9ef;--rr-red:#e59a9a;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 html,body{background:var(--rr-bg)!important;color:var(--rr-text)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
@@ -182,7 +183,6 @@ html body:has(.rr-sidebar) :where(button,.button,.primary){
 
 
 /* IDENTIDAD VISUAL ÚNICA — tipografía y fondo compartidos */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{
   --rr-font:'Inter',Arial,sans-serif;
   --rr-bg:#10131b;
