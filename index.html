@@ -1,16 +1,75 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171a25">
-  <meta name="description" content="University Hub: organiza tu vida universitaria en un solo espacio.">
-  <title>University Hub</title>
-  <link rel="canonical" href="https://realrata.github.io/university-hub/frontend/">
-  <meta http-equiv="refresh" content="0; url=frontend/">
-  <script>window.location.replace(new URL("frontend/", window.location.href).href);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="Centro de herramientas: University Hub, Ciencia de Datos y Analizador de gastos.">
+<title>RealRata · Centro de herramientas</title>
+<style>
+:root{color-scheme:dark;--bg:#10131b;--panel:#181d28;--panel2:#1e2532;--line:#2a3342;--text:#f1f4f8;--muted:#9ba7b8;--mint:#9ad8c5;--blue:#9ab9ef;--gold:#e6c58c;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#243044 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#25312f 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.shell{width:min(1160px,calc(100% - 44px));margin:auto}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;position:sticky;top:0;z-index:5;background:#10131bdc;backdrop-filter:blur(18px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.2px}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#b6e4d4,#7faeaa);display:grid;place-items:center;color:#14201f;font-weight:900;font-size:18px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.8px;font-weight:650}.topnav{display:flex;gap:24px;color:var(--muted);font-size:13px}.topnav a:hover{color:var(--text)}
+.hero{padding:78px 0 48px;max-width:820px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font-size:11px;font-weight:750;letter-spacing:1.8px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px #9ad8c5}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-2.7px;margin:18px 0 18px;font-weight:760}.hero h1 span{color:var(--mint)}.hero p{font-size:17px;color:var(--muted);max-width:650px;margin:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0 20px}.section-title{font-size:13px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;color:#dce4ef}.search{width:min(310px,100%);position:relative}.search input{width:100%;background:#171d28;border:1px solid var(--line);border-radius:13px;padding:12px 14px 12px 40px;color:var(--text);font:inherit;outline:none}.search input:focus{border-color:#8bb8ac;box-shadow:0 0 0 3px #9ad8c51a}.search span{position:absolute;left:14px;top:9px;color:var(--muted);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:linear-gradient(155deg,#1b2230,#171c26);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-height:330px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,background .2s}.card:hover{transform:translateY(-4px);border-color:#536477;background:linear-gradient(155deg,#202a39,#191f2a)}.card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-90px;top:-100px;background:var(--glow);filter:blur(2px);opacity:.12}.card-head{display:flex;justify-content:space-between;align-items:center;position:relative}.icon{width:49px;height:49px;border-radius:15px;background:var(--iconbg);color:var(--accent);display:grid;place-items:center;font-size:23px;font-weight:800}.status{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:750;padding:6px 9px;border:1px solid #ffffff19;border-radius:30px;color:var(--mint);background:#9ad8c510}.status.pending{color:var(--gold);background:#e6c58c10}.card h2{font-size:23px;line-height:1.2;margin:25px 0 10px;letter-spacing:-.5px}.card p{color:var(--muted);font-size:14px;margin:0 0 18px}.features{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding:0 0 20px}.features span{font-size:11px;color:#c4cedb;background:#ffffff08;border:1px solid #ffffff0d;padding:5px 9px;border-radius:30px}.action{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid #ffffff12;font-size:13px;font-weight:700;color:var(--accent)}.action b{font-size:18px;transition:transform .2s}.card:hover .action b{transform:translateX(4px)}
+.note{margin:20px 0 0;padding:15px 17px;border:1px solid #6e5d3b66;background:#e6c58c0a;border-radius:14px;color:#c9b99a;font-size:12px}.note strong{color:#e6c58c}
+.lower{display:grid;grid-template-columns:1.15fr .85fr;gap:17px;margin:54px 0 70px}.info{border:1px solid var(--line);background:#171d28bd;border-radius:var(--radius);padding:24px}.info h3{font-size:16px;margin:0 0 10px}.info p{color:var(--muted);font-size:13px;margin:0}.steps{display:grid;gap:13px;margin-top:17px}.step{display:flex;gap:12px;align-items:flex-start;color:#c8d1dd;font-size:13px}.num{flex:none;width:25px;height:25px;border-radius:8px;background:#9ad8c51a;color:var(--mint);display:grid;place-items:center;font-size:11px;font-weight:800}
+footer{border-top:1px solid #ffffff12;padding:24px 0 35px;color:#788597;font-size:12px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.empty{display:none;color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:15px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.lower{grid-template-columns:1fr}.hero{padding-top:60px}}@media(max-width:570px){.shell{width:min(100% - 30px,1160px)}header{height:66px}.topnav{gap:12px;font-size:11px}.topnav a:first-child{display:none}.hero{padding:52px 0 35px}.hero h1{letter-spacing:-1.6px}.hero p{font-size:15px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}.card{min-height:290px;padding:21px}.lower{margin:38px 0 48px}}
+</style>
 </head>
 <body>
-  <p>Abriendo University Hub… Si no te redirige automáticamente, <a href="frontend/">entra aquí</a>.</p>
+<header><div class="shell top">
+<a class="brand" href="./"><span class="mark">R</span><span>REALRATA<small>WORKSPACE · CENTRO DE HERRAMIENTAS</small></span></a>
+<nav class="topnav"><a href="#herramientas">Herramientas</a><a href="#como-usar">Cómo empezar</a><a href="https://github.com/RealRata" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</div></header>
+<main class="shell">
+<section class="hero">
+<div class="eyebrow"><span class="dot"></span> Un solo punto de entrada</div>
+<h1>Tus proyectos,<br><span>en un mismo lugar.</span></h1>
+<p>Un espacio central para organizar tu vida universitaria, desarrollar habilidades de Ciencia de Datos y trabajar con herramientas prácticas para tus finanzas.</p>
+</section>
+<section id="herramientas">
+<div class="toolbar"><div class="section-title">Explora tus herramientas</div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar una herramienta..." aria-label="Buscar una herramienta"></label></div>
+<div class="grid" id="cards">
+<a class="card" href="frontend/" data-search="university hub universidad materias tareas calificaciones calendario carreras unam">
+<div class="card-head"><div class="icon" style="--accent:#9ad8c5;--iconbg:#9ad8c51a">▦</div><span class="status">Disponible</span></div>
+<h2>University Hub</h2><p>Tu centro de organización académica. Administra tu carrera y lleva el control de tu progreso universitario.</p>
+<div class="features"><span>Planes UNAM</span><span>Materias y tareas</span><span>Calendario</span><span>Calificaciones</span></div>
+<div class="action" style="--accent:#9ad8c5"><span>Abrir University Hub</span><b>↗</b></div>
+</a>
+<a class="card" href="https://realrata.github.io/mi-camino-en-ciencia-de-datos/" target="_blank" rel="noopener" data-search="ciencia datos python programacion estadistica scraping analisis aprendizaje">
+<div class="card-head"><div class="icon" style="--accent:#9ab9ef;--iconbg:#9ab9ef1a">⌘</div><span class="status">Disponible</span></div>
+<h2>Ciencia de Datos</h2><p>Una ruta de aprendizaje práctica para avanzar desde los fundamentos de programación hasta el análisis de datos.</p>
+<div class="features"><span>Python y C++</span><span>Estadística</span><span>Scraping web</span><span>Proyectos</span></div>
+<div class="action" style="--accent:#9ab9ef"><span>Explorar Ciencia de Datos</span><b>↗</b></div>
+</a>
+<div class="card" data-search="analizador gastos finanzas presupuesto ingresos egresos economia csv python cpp">
+<div class="card-head"><div class="icon" style="--accent:#e6c58c;--iconbg:#e6c58c1a">▤</div><span class="status pending">Publicación pendiente</span></div>
+<h2>Analizador de gastos</h2><p>Herramienta para registrar y analizar ingresos, gastos, categorías y presupuestos. El repositorio todavía es privado.</p>
+<div class="features"><span>Presupuestos</span><span>Ingresos y gastos</span><span>Python y C++</span><span>CSV</span></div>
+<div class="action" style="--accent:#e6c58c"><a href="https://github.com/RealRata/analizador-gastos" target="_blank" rel="noopener">Ver repositorio</a><b>↗</b></div>
+</div>
+</div>
+<div class="empty" id="empty">No se encontraron herramientas con ese nombre.</div>
+<div class="note"><strong>Nota sobre Analizador de gastos:</strong> el código está en GitHub, pero el repositorio es privado y su página no está publicada para visitantes. Cuando se haga público y se configure GitHub Pages, este acceso podrá convertirse en un enlace directo a la aplicación.</div>
+</section>
+<section class="lower" id="como-usar">
+<div class="info"><h3>Cómo usar este espacio</h3><p>Cada herramienta conserva su propio propósito y sus datos. Esta portada simplemente te permite entrar a ellas sin tener que recordar varios enlaces.</p>
+<div class="steps"><div class="step"><span class="num">01</span><span>Elige la herramienta según lo que necesitas hacer.</span></div><div class="step"><span class="num">02</span><span>Trabaja dentro de su página; tus funciones y secciones siguen separadas.</span></div><div class="step"><span class="num">03</span><span>Regresa a esta portada para cambiar de proyecto.</span></div></div></div>
+<div class="info"><h3>Un espacio que puede crecer</h3><p>Este centro puede ampliarse con más proyectos, accesos rápidos, documentación y un panel de seguimiento común. Por ahora, no sincroniza cuentas ni información entre las tres aplicaciones.</p></div>
+</section>
+</main>
+<footer><div class="shell foot"><span>REALRATA · Centro de herramientas</span><span>Hecho para reunir aprendizaje, organización y proyectos.</span></div></footer>
+<script>
+const input=document.getElementById('search');
+const cards=[...document.querySelectorAll('#cards .card')];
+const empty=document.getElementById('empty');
+input.addEventListener('input',()=>{const q=input.value.trim().toLocaleLowerCase('es');let shown=0;cards.forEach(card=>{const match=(card.dataset.search||'').includes(q)||card.innerText.toLocaleLowerCase('es').includes(q);card.style.display=match?'flex':'none';if(match)shown++});empty.style.display=shown?'none':'block'});
+</script>
 </body>
 </html>
