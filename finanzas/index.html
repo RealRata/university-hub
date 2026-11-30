@@ -233,8 +233,38 @@
       th, td { padding-inline: 10px; }
     }
   </style>
+<style id="realrata-shared-workspace">
+.global-workspace-nav{position:fixed;top:0;left:0px;right:0;height:56px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 26px;background:rgba(16,19,27,.96);border-bottom:1px solid #30394a;color:#edf0f7;font:13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;box-sizing:border-box;backdrop-filter:blur(16px)}
+.global-workspace-nav a{color:#c4cbd6;text-decoration:none}.global-workspace-nav a:hover{color:#9ad8c5}
+.workspace-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+.workspace-brand small{display:block;color:#8d99aa;font-size:9px;letter-spacing:1.8px;margin-top:3px}
+.workspace-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#b6e4d4,#7faeaa);color:#14201f;font-weight:900}
+.workspace-links{display:flex;align-items:center;gap:clamp(10px,2vw,24px);white-space:nowrap}
+.workspace-links a{font-size:12px}
+@media(max-width:760px){.global-workspace-nav{left:0!important;height:auto;min-height:56px;padding:9px 12px;align-items:flex-start;flex-direction:column;gap:8px}.workspace-links{width:100%;overflow-x:auto;padding-bottom:3px;gap:17px}.workspace-links a{font-size:11px;flex:none}}
+
+.global-workspace-nav{left:0}
+:root{color-scheme:dark;--ink:#edf0f7;--muted:#a0a9ba;--soft:#8995a8;--line:#30394a;--canvas:#10131b;--white:#1b2230;--blue:#9ab9ef;--blue-soft:#283247;--green:#9ad8c5;--green-soft:#20372f;--red:#e59a9a;--red-soft:#3a292e;--shadow:0 12px 30px rgba(0,0,0,.22)}
+body{background:var(--canvas);color:var(--ink);padding-top:56px}
+.app-shell{padding-top:22px}
+.topbar{background:radial-gradient(ellipse at 82% -40%,rgba(154,185,239,.16),transparent 48%),linear-gradient(112deg,#181f2b,#202a39);border-color:#30394a;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.card,.panel,.toolbar,.table-panel,.metric{background:#1b2230!important;color:#edf0f7!important;border-color:#30394a!important}
+input,select,textarea{background:#111722!important;color:#edf0f7!important;border-color:#384457!important}
+table th{background:#202a39!important;color:#cbd5e1!important}table td{border-color:#30394a!important;color:#dce3ed!important}
+button.button-quiet{background:#202a39!important;color:#dce3ed!important;border-color:#3a4658!important}
+.subtitle,.panel-subtitle,.metric-hint,.metric-label,.file-status{color:#a0a9ba!important}
+@media(max-width:760px){body{padding-top:94px}.app-shell{padding:16px 12px 30px}}
+</style>
 </head>
 <body>
+<nav class="global-workspace-nav" aria-label="Centro RealRata">
+  <a class="workspace-brand" href="../"><span class="workspace-mark">R</span><span>REALRATA <small>WORKSPACE</small></span></a>
+  <div class="workspace-links">
+    <a href="../">Centro</a><a href="../frontend/">University Hub</a>
+    <a href="https://realrata.github.io/mi-camino-en-ciencia-de-datos/" target="_blank" rel="noopener">Ciencia de Datos</a>
+    <a href="./">Analizador de gastos</a>
+  </div>
+</nav>
   <main class="app-shell">
     <header class="topbar">
       <div class="brand">
