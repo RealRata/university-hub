@@ -26,10 +26,10 @@ footer{display:none}
 <div class="workspace">
 <header>
   <a class="brand" href="./" aria-label="RealRata Workspace"><span class="mark">R</span><span>REALRATA<small>WORKSPACE · PLATAFORMA INTEGRADA</small></span></a>
-  <nav aria-label="Secciones principales">
-    <button class="tab" type="button" data-tab="university" aria-selected="true">▦ University Hub</button>
-    <button class="tab" type="button" data-tab="data" aria-selected="false">⌘ Ciencia de Datos</button>
-    <button class="tab" type="button" data-tab="finance" aria-selected="false">▤ Analizador de gastos</button>
+  <nav aria-label="Secciones principales" role="tablist">
+    <button class="tab" type="button" role="tab" data-tab="university" aria-selected="true" tabindex="0">▦ University Hub</button>
+    <button class="tab" type="button" role="tab" data-tab="data" aria-selected="false" tabindex="-1">⌘ Ciencia de Datos</button>
+    <button class="tab" type="button" role="tab" data-tab="finance" aria-selected="false" tabindex="-1">▤ Analizador de gastos</button>
   </nav>
 </header>
 <main>
@@ -43,13 +43,14 @@ const tabs=[...document.querySelectorAll('[data-tab]')];
 const panels={university:document.getElementById('panel-university'),data:document.getElementById('panel-data'),finance:document.getElementById('panel-finance')};
 function activate(name){
   if(!panels[name])name='university';
-  tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===name)));
+  tabs.forEach(t=>{const active=t.dataset.tab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
   Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===name));
   const frame=panels[name].querySelector('iframe');
   if(!frame.hasAttribute('src') && frame.dataset.src)frame.setAttribute('src',frame.dataset.src);
   history.replaceState(null,'','#'+name);
 }
-tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(t.dataset.tab));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;tabs[next].focus();activate(tabs[next].dataset.tab);}});});
+window.addEventListener('hashchange',()=>{const key=location.hash.slice(1);if(panels[key])activate(key);});
 const initial=location.hash.slice(1);if(initial&&panels[initial])activate(initial);
 </script>
 </body>
