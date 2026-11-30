@@ -46,7 +46,7 @@ function activate(name){
   tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===name)));
   Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===name));
   const frame=panels[name].querySelector('iframe');
-  if(!frame.src)frame.src=frame.dataset.src;
+  if(!frame.hasAttribute('src') && frame.dataset.src)frame.setAttribute('src',frame.dataset.src);
   history.replaceState(null,'','#'+name);
 }
 tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
