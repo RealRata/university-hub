@@ -60,7 +60,7 @@ footer{display:none}
 </main>
 </div>
 <script>
-const tabs=[...document.querySelectorAll('[data-tab]')];
+const tabs=[...document.querySelectorAll('.tab[data-tab]')];
 const panels={home:document.getElementById('panel-home'),university:document.getElementById('panel-university'),data:document.getElementById('panel-data'),finance:document.getElementById('panel-finance')};
 function activate(name){
   if(!panels[name])name='university';
