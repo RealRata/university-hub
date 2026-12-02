@@ -55,7 +55,7 @@
   <div class="content">
     <div class="welcome">
       <div><small>UN ESPACIO PARA TU VIDA UNIVERSITARIA</small><h1 id="title">Tu semestre, <em>bajo control.</em></h1><p id="subtitle">Organiza tus materias, pendientes y objetivos en un solo lugar.</p></div>
-      <button class="primary" id="new-task">＋ Añadir tarea</button>
+      <button class="primary" id="new-task" type="button" onclick="document.getElementById('task-dialog').hidden=false">＋ Añadir tarea</button>
     </div>
     <section class="view active" id="dashboard">
       <article class="panel getting-started"><div class="guide-heading"><div><small>PRIMEROS PASOS</small><h2>¿Qué hago primero?</h2><p>Completa estos pasos en orden. No necesitas configurar todo de una vez.</p></div><span class="guide-counter" id="guide-counter">0 de 3</span></div><div class="guide-steps" id="guide-steps"></div></article>
@@ -101,7 +101,7 @@
 <dialog id="subject-dialog"><form id="subject-form"><h2>Nueva materia</h2><label>Nombre<input id="subject-name" required></label><label>Créditos<input id="subject-credits" type="number" min="1" value="8"></label><label>Calificación opcional<input id="subject-grade" type="number" min="0" max="10" step=".1"></label><button class="primary">Guardar</button><button type="button" id="cancel-subject">Cancelar</button></form></dialog>
 <dialog id="profile-dialog"><form id="profile-create-form"><h2>Crear perfil universitario</h2><label>Nombre del estudiante<input id="new-profile-name" placeholder="Ej. Alex" required></label><label>Carrera<select id="new-profile-career" required><option value="">Selecciona una carrera</option><optgroup label="Matemáticas, estadística y análisis"><option>Actuaría</option><option>Matemáticas</option><option>Matemáticas Aplicadas</option><option>Estadística</option><option>Ciencia de Datos</option><option>Economía</option><option>Finanzas</option></optgroup><optgroup label="Computación y desarrollo"><option>Ciencias de la Computación</option><option>Informática</option><option>Ingeniería de Software</option><option>Sistemas Computacionales</option><option>Inteligencia Artificial</option><option>Ciberseguridad</option><option>Tecnologías de la Información</option></optgroup><optgroup label="Ingeniería y tecnología"><option>Ingeniería en Computación</option><option>Ingeniería Electrónica</option><option>Ingeniería Eléctrica</option><option>Ingeniería Mecatrónica</option><option>Robótica</option><option>Telecomunicaciones</option></optgroup><option>Otra carrera</option></select></label><label>Semestre<input id="new-profile-semester" type="number" min="1" max="20" value="1"></label><button class="primary">Crear y abrir perfil</button><button type="button" id="cancel-profile">Cancelar</button></form></dialog>
 <script src="unam-plans.js?v=20261125-13"></script>
-<script src="app.js?v=20261202-3"></script>
+<script src="app.js?v=20261202-4"></script>
 <script src="workspace-enhancements.js?v=20261202-1" defer></script>
 </body>
 </html>
