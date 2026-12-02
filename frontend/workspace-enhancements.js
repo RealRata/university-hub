@@ -18,7 +18,7 @@
     const rows=[...tasks.querySelectorAll(":scope > .row")]; let visible=0;
     rows.forEach(row=>{
       const checkbox=row.querySelector('input[type="checkbox"][data-done]'), done=!!checkbox?.checked;
-      const small=row.querySelector("small"), date=(small?.textContent||"").split("·").pop().trim();
+      const small=row.querySelector("small"); let date=row.dataset.rrDueDate; if(date===undefined){date=(small?.textContent||"").split("·").pop().trim();row.dataset.rrDueDate=date;}
       const overdue=!done && /^\d{4}-\d{2}-\d{2}$/.test(date) && date<now;
       let badge=row.querySelector(".rr-task-due");
       if(!badge){badge=document.createElement("span");badge.className="rr-task-due";small?.append(badge);}
