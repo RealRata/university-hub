@@ -332,9 +332,11 @@ html body > main.app-shell .metrics { grid-template-columns:repeat(4,minmax(0,1f
   html body > main.app-shell .metrics { grid-template-columns:minmax(0,1fr)!important; }
 }
 </style>
-\n<script src="../finance-cloud-sync.js" defer></script>
+
+<script src="../finance-cloud-sync.js" defer></script>
 </head>
-<body>\n<aside class="workspace-sidebar rr-sidebar" aria-label="Navegación RealRata">
+<body>
+<aside class="workspace-sidebar rr-sidebar" aria-label="Navegación RealRata">
   <a class="rr-brand" href="../" target="_top"><span class="rr-mark">R</span><span>REALRATA<small>WORKSPACE</small></span></a>
   <div class="rr-app-name">ANALIZADOR FINANCIERO</div>
   <div class="rr-switcher-label">APLICACIONES</div>
@@ -629,11 +631,13 @@ html body > main.app-shell .metrics { grid-template-columns:repeat(4,minmax(0,1f
           quoted = true;
         } else if (character === delimiter) {
           row.push(field); field = "";
-        } else if (character === "\n" || character === "\r") {
+        } else if (character === "
+" || character === "\r") {
           row.push(field); field = "";
           if (row.some((value) => value.trim())) rows.push(row);
           row = [];
-          if (character === "\r" && text[index + 1] === "\n") index++;
+          if (character === "\r" && text[index + 1] === "
+") index++;
         } else {
           field += character;
         }
