@@ -3,77 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131b">
-<meta name="description" content="RealRata Workspace: universidad, ciencia de datos y finanzas en una sola plataforma.">
-<title>RealRata Workspace · Plataforma integrada</title>
+<meta name="theme-color" content="#11151b">
+<meta name="description" content="RealRata: centro de control para universidad, ciencia de datos y finanzas.">
+<title>RealRata · Centro de control</title>
 <style>
-:root{color-scheme:dark;--bg:#10131b;--panel:#1b2230;--line:#30394a;--text:#edf0f7;--muted:#9ba7b8;--mint:#9ad8c5;--blue:#9ab9ef;--gold:#e6c58c}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.workspace{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 12% 0%,#243044 0,transparent 36%),var(--bg)}
-header{flex:none;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px clamp(14px,3vw,34px);background:#10131bf2;border-bottom:1px solid #ffffff16;backdrop-filter:blur(16px);z-index:5}
-.brand{display:flex;align-items:center;gap:11px;min-width:max-content;font-weight:800;letter-spacing:.7px}.mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#b6e4d4,#7faeaa);color:#14201f;font-size:18px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.8px;margin-top:3px}
-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.tab{border:1px solid transparent;border-radius:11px;padding:11px 15px;background:transparent;color:#aeb9c9;font:650 12px/1.2 inherit;cursor:pointer;transition:.18s}
-.tab:hover{background:#ffffff09;color:#fff}.tab[aria-selected=true]{background:#9ad8c51a;border-color:#9ad8c54d;color:var(--mint)}
-main{position:relative;flex:1;min-height:0;background:#10131b}
-.panel{position:absolute;inset:0;display:none}.panel.active{display:block}
-iframe{display:block;width:100%;height:100%;border:0;background:#10131b}
-footer{display:none}
-.home-screen{height:100%;overflow:auto;padding:clamp(24px,5vw,68px);background:radial-gradient(ellipse at 90% 0%,#25334a 0,transparent 38%),#10131b}
-.home-intro{max-width:760px;margin:0 auto 34px}.home-kicker{color:#9ad8c5;font-size:10px;font-weight:800;letter-spacing:2px}.home-intro h1{margin:14px 0 12px;font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-1.8px}.home-intro h1 span{color:#9ad8c5}.home-intro p{max-width:590px;color:#aab5c5;font-size:15px;line-height:1.7}
-.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1120px;margin:0 auto}
-.home-card{display:flex;min-height:270px;flex-direction:column;padding:23px;border:1px solid #30394a;border-radius:17px;background:linear-gradient(155deg,#1c2635,#171e29);box-shadow:0 14px 36px #0003}
-.home-icon{display:grid;width:42px;height:42px;place-items:center;border:1px solid #9ad8c533;border-radius:13px;background:#9ad8c514;color:#9ad8c5;font-size:22px}
-.home-label{margin-top:24px;color:#91a0b3;font-size:9px;font-weight:800;letter-spacing:1.4px}.home-card h2{margin:8px 0;color:#edf0f7;font-size:21px;letter-spacing:-.4px}.home-card p{margin:0 0 22px;color:#a0aabd;font-size:12px;line-height:1.65}.home-open{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding:12px 0 0;border:0;border-top:1px solid #30394a;background:transparent;color:#9ad8c5;font:650 12px inherit;text-align:left;cursor:pointer}.home-open span{font-size:18px}.home-open:hover{color:#fff}
-.home-note{display:flex;gap:12px;max-width:1120px;margin:20px auto 0;padding:15px 17px;border:1px solid #30394a;border-radius:12px;background:#171e29;color:#9daabc;font-size:11px;line-height:1.6}.home-note strong{flex:0 0 auto;color:#dce4ef}
-@media(max-width:900px){.home-grid{grid-template-columns:1fr}.home-card{min-height:210px}.home-note{flex-direction:column;gap:4px}}
-@media(max-width:700px){.home-screen{padding:25px 16px}.home-intro h1{font-size:34px}}
-@media(max-width:700px){header{align-items:flex-start;flex-direction:column;gap:10px;padding:10px 13px;min-height:0}.brand{font-size:12px}.mark{width:32px;height:32px}nav{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.tab{white-space:nowrap;padding:10px 12px;font-size:11px}main{min-height:0}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#11151b;--surface:#191f27;--surface2:#202833;--line:#303a46;--text:#edf1f5;--muted:#9ba8b5;--mint:#9bd6c4;--blue:#a8c4e8;--gold:#e5c58e;--red:#e5a1a1;font-family:'DM Sans',Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px/1.5 'DM Sans',Inter,system-ui,sans-serif}button,a,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);background:radial-gradient(ellipse at 80% 0%,#263341 0,transparent 34%),var(--bg)}
+.sidebar{position:sticky;top:0;height:100vh;padding:25px 18px 20px;border-right:1px solid var(--line);background:#141a21;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px;font-weight:800;letter-spacing:1.3px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#b9e3d5,#82b5a8);color:#17221f;display:grid;place-items:center;font-size:18px;font-weight:900}.brand small{display:block;color:#84919e;font-size:9px;letter-spacing:1.8px;margin-top:2px}
+.nav-label{padding:0 12px;color:#758391;font-size:9px;font-weight:800;letter-spacing:1.7px}.nav{display:grid;gap:5px}.nav button{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#aeb9c5;text-align:left;font-size:12px;font-weight:600;transition:.18s}.nav button:hover{background:#ffffff08;color:#fff}.nav button.active{background:#9bd6c416;border-color:#9bd6c43b;color:var(--mint)}.nav .ico{width:20px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:12px;background:#1a222c}.side-bottom strong{display:block;font-size:11px}.side-bottom p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+main{min-width:0;min-height:100vh}.topbar{height:68px;padding:0 clamp(18px,3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff12;background:#11151bdc;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}.crumb{color:var(--muted);font-size:11px}.crumb b{color:var(--text);font-weight:600}.top-actions{display:flex;align-items:center;gap:10px}.date-label{color:var(--muted);font-size:11px}.status-pill{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:#c5d4ce;font-size:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px #9bd6c41c}
+.content{width:min(1440px,100%);margin:auto;padding:clamp(22px,3vw,42px)}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:27px}.eyebrow{color:var(--mint);font-size:9px;font-weight:800;letter-spacing:2px}.welcome h1{margin:10px 0 8px;font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-1.5px}.welcome h1 span{color:var(--mint)}.welcome p{max-width:620px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}.welcome-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text);font-size:11px;font-weight:700}.btn:hover{border-color:#71877f;background:#26343a}.btn.primary{background:var(--mint);border-color:var(--mint);color:#14211d}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:28px 0 13px}.section-title h2{margin:0;font-size:14px;letter-spacing:-.2px}.section-title p{margin:3px 0 0;color:var(--muted);font-size:10px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{padding:16px 17px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#1d2630,#19212a);min-width:0}.metric-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px}.metric-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#ffffff08;color:var(--mint);font-size:14px}.metric strong{display:block;margin-top:12px;font-size:26px;line-height:1.1;letter-spacing:-.7px}.metric small{display:block;margin-top:6px;color:#8794a1;font-size:9px}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.app-card{position:relative;overflow:hidden;min-height:218px;padding:19px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#202a35,#191f28);display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}.app-card:hover{transform:translateY(-3px);border-color:#63766f;box-shadow:0 16px 36px #0003}.app-card:after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;right:-70px;top:-85px;background:var(--glow);opacity:.08}.app-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.app-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;background:var(--icon-bg);color:var(--icon-color);font-size:18px}.app-status{font-size:9px;color:var(--muted)}.app-card h3{margin:17px 0 5px;font-size:17px;letter-spacing:-.4px}.app-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.7}.app-meta{display:flex;gap:13px;margin-top:13px;color:#aebac6;font-size:9px}.app-open{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;border:0;border-top:1px solid var(--line);background:transparent;color:var(--mint);font-size:10px;font-weight:800;text-align:left}.app-open span{font-size:17px}.university{--glow:#a9c7ed;--icon-bg:#27394a;--icon-color:#b5d0ef}.data{--glow:#9bd6c4;--icon-bg:#263c37;--icon-color:#a8e2cb}.finance{--glow:#e5c58e;--icon-bg:#40382b;--icon-color:#f0d7a8}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:13px}.panel{padding:18px;border:1px solid var(--line);border-radius:13px;background:#1a212a}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel-head h3{margin:0;font-size:12px}.panel-head span{color:var(--muted);font-size:9px}.activity{display:grid;gap:0}.activity-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #ffffff0d}.activity-row:last-child{border:0}.activity-icon{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:#ffffff08;color:var(--mint)}.activity-row strong{display:block;font-size:10px}.activity-row small{display:block;margin-top:2px;color:var(--muted);font-size:9px}.activity-value{margin-left:auto;color:#a9b6c3;font-size:9px;text-align:right}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick{padding:12px;border:1px solid var(--line);border-radius:10px;background:#202833;color:var(--text);text-align:left}.quick:hover{border-color:#71877f}.quick strong{display:block;font-size:10px}.quick small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.panel-note{margin-top:13px;padding:12px 13px;border:1px solid #4b554e;border-radius:10px;background:#202a28;color:#b7c9c0;font-size:9px;line-height:1.65}.panel-note strong{color:#d6e9df}
+.frame-panel{position:relative;height:calc(100vh - 68px);min-height:560px;background:#11151b}.frame-panel iframe{width:100%;height:100%;border:0;display:block;background:#11151b}.hidden{display:none!important}
+.mobile-menu{display:none;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);padding:7px 10px}
+@media(max-width:1100px){.shell{grid-template-columns:215px minmax(0,1fr)}.sidebar{padding-inline:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:1fr 1fr}.apps .app-card:last-child{grid-column:span 2;min-height:185px}}
+@media(max-width:760px){.shell{display:block}.sidebar{position:fixed;z-index:30;left:0;top:0;bottom:0;width:260px;height:100dvh;transform:translateX(-105%);transition:transform .2s;box-shadow:18px 0 40px #0007}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.topbar{height:60px;padding:0 14px}.date-label{display:none}.content{padding:23px 15px}.welcome{align-items:flex-start;flex-direction:column}.welcome-actions{width:100%}.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:22px}.apps{grid-template-columns:1fr}.apps .app-card:last-child{grid-column:auto}.app-card{min-height:195px}.lower-grid{grid-template-columns:1fr}.frame-panel{height:calc(100dvh - 60px);min-height:480px}.status-pill{font-size:9px}}
+@media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:20px}.status-pill{display:none}}
 </style>
 </head>
 <body>
-<div class="workspace">
-<header>
-  <a class="brand" href="./" aria-label="RealRata Workspace"><span class="mark">R</span><span>REALRATA<small>WORKSPACE · PLATAFORMA INTEGRADA</small></span></a>
-  <nav aria-label="Secciones principales" role="tablist">
-    <button class="tab" type="button" role="tab" data-tab="home" aria-selected="true" tabindex="0">⌂ Inicio</button>
-    <button class="tab" type="button" role="tab" data-tab="university" aria-selected="false" tabindex="-1">▦ University Hub</button>
-    <button class="tab" type="button" role="tab" data-tab="data" aria-selected="false" tabindex="-1">⌘ Ciencia de Datos</button>
-    <button class="tab" type="button" role="tab" data-tab="finance" aria-selected="false" tabindex="-1">▤ Analizador de gastos</button>
-  </nav>
-</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="./" data-view="home"><span class="brand-mark">R</span><span>REALRATA<small>PERSONAL WORKSPACE</small></span></a>
+<div><div class="nav-label">CENTRO DE CONTROL</div><nav class="nav" aria-label="Navegación principal">
+<button class="active" data-view="home"><span class="ico">⌂</span>Resumen general</button>
+<button data-view="university"><span class="ico">▦</span>University Hub</button>
+<button data-view="data"><span class="ico">⌘</span>Ciencia de Datos</button>
+<button data-view="finance"><span class="ico">▤</span>Finanzas</button>
+</nav></div>
+<div class="side-bottom"><strong>Un espacio. Tres herramientas.</strong><p>Organiza tu vida académica, desarrolla habilidades con datos y toma mejores decisiones financieras.</p></div>
+</aside>
 <main>
-  <section class="panel active" id="panel-home" aria-label="Inicio">
-    <div class="home-screen">
-      <div class="home-intro"><span class="home-kicker">TU ESPACIO DE TRABAJO</span><h1>Todo tu trabajo, <span>en un solo lugar.</span></h1><p>Accede a tus herramientas académicas, de aprendizaje y análisis sin abrir pestañas nuevas.</p></div>
-      <div class="home-grid">
-        <article class="home-card"><div class="home-icon">▦</div><span class="home-label">GESTIÓN ACADÉMICA</span><h2>University Hub</h2><p>Organiza tus carreras, materias, calificaciones, tareas y calendario universitario.</p><button class="home-open" type="button" data-tab="university">Abrir University Hub <span>→</span></button></article>
-        <article class="home-card"><div class="home-icon">⌘</div><span class="home-label">APRENDIZAJE Y PRÁCTICA</span><h2>Ciencia de Datos</h2><p>Continúa tu ruta de estudio, practica programación, estadística y desarrolla proyectos.</p><button class="home-open" type="button" data-tab="data">Abrir Ciencia de Datos <span>→</span></button></article>
-        <article class="home-card"><div class="home-icon">▤</div><span class="home-label">ANÁLISIS FINANCIERO</span><h2>Analizador de gastos</h2><p>Importa archivos, clasifica movimientos y consulta indicadores y gráficas financieras.</p><button class="home-open" type="button" data-tab="finance">Abrir Analizador <span>→</span></button></article>
-      </div>
-      <div class="home-note"><strong>Privacidad y almacenamiento</strong><span>Cada herramienta conserva sus datos por separado. Para respaldarlos en la nube, configura una sola vez la tabla de Supabase y inicia sesión una vez: las tres herramientas comparten la sesión del espacio RealRata. Los cambios en los datos compatibles se respaldan automáticamente; para recuperar información en otro dispositivo, inicia sesión y pulsa «Restaurar desde la nube».</span></div>
-    </div>
-  </section>
-  <section class="panel" id="panel-university" aria-label="University Hub"><iframe title="University Hub" src="frontend/?embedded=1" loading="lazy"></iframe></section>
-  <section class="panel" id="panel-data" aria-label="Ciencia de Datos"><iframe title="Ciencia de Datos" data-src="https://realrata.github.io/mi-camino-en-ciencia-de-datos/?embedded=1" loading="lazy"></iframe></section>
-  <section class="panel" id="panel-finance" aria-label="Analizador de gastos"><iframe title="Analizador de gastos" data-src="finanzas/?embedded=1" loading="lazy"></iframe></section>
+<header class="topbar"><div class="top-actions"><button class="mobile-menu" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button><div class="crumb">REALRATA <span> / </span><b id="crumb">Centro de control</b></div></div><div class="top-actions"><span class="date-label" id="today"></span><span class="status-pill"><i class="dot"></i>Espacio disponible</span></div></header>
+<section id="homeView" class="content">
+<div class="welcome"><div><span class="eyebrow">TU ESPACIO PERSONAL</span><h1>Todo bajo control.<br><span>Un solo espacio.</span></h1><p>Tu centro de trabajo para estudiar, analizar información y administrar tus finanzas. Continúa donde te quedaste.</p></div><div class="welcome-actions"><button class="btn" data-view="university">＋ Organizar semestre</button><button class="btn primary" data-view="data">Abrir laboratorio ↗</button></div></div>
+<div class="section-title"><div><h2>Tu panorama</h2><p>Indicadores calculados con los datos guardados en este navegador.</p></div></div>
+<div class="metrics">
+<article class="metric"><div class="metric-head">Materias registradas <span class="metric-icon">▦</span></div><strong id="metricSubjects">—</strong><small id="metricSubjectsHint">Configura tu perfil académico</small></article>
+<article class="metric"><div class="metric-head">Tareas pendientes <span class="metric-icon">✓</span></div><strong id="metricTasks">—</strong><small id="metricTasksHint">Sin tareas registradas</small></article>
+<article class="metric"><div class="metric-head">Prácticas completadas <span class="metric-icon">⌘</span></div><strong id="metricLessons">—</strong><small id="metricLessonsHint">Tu ruta de Ciencia de Datos</small></article>
+<article class="metric"><div class="metric-head">Movimientos financieros <span class="metric-icon">▤</span></div><strong id="metricFinance">—</strong><small id="metricFinanceHint">Importa un archivo en Finanzas</small></article>
+</div>
+<div class="section-title"><div><h2>Tus herramientas</h2><p>Entra a cualquier módulo sin abrir una pestaña nueva.</p></div></div>
+<div class="apps">
+<article class="app-card university"><div class="app-top"><span class="app-icon">▦</span><span class="app-status" id="universityStatus">Listo para configurar</span></div><h3>University Hub</h3><p>Administra perfiles, carreras, materias, tareas, calificaciones y tu trayectoria académica con referencia a los planes de estudio de la UNAM.</p><div class="app-meta"><span id="universityMeta">Perfil académico</span></div><button class="app-open" data-view="university">Entrar al espacio académico <span>→</span></button></article>
+<article class="app-card data"><div class="app-top"><span class="app-icon">⌘</span><span class="app-status" id="dataStatus">Listo para aprender</span></div><h3>Ciencia de Datos</h3><p>Aprende Python, SQL, estadística y visualización. Practica con datos, construye proyectos y registra tu avance.</p><div class="app-meta"><span id="dataMeta">Ruta de aprendizaje</span></div><button class="app-open" data-view="data">Entrar al laboratorio <span>→</span></button></article>
+<article class="app-card finance"><div class="app-top"><span class="app-icon">▤</span><span class="app-status" id="financeStatus">Listo para analizar</span></div><h3>Finanzas</h3><p>Analiza ingresos, gastos, balances y movimientos desde archivos Excel o CSV. Consulta indicadores y visualizaciones.</p><div class="app-meta"><span id="financeMeta">Análisis financiero</span></div><button class="app-open" data-view="finance">Abrir analizador financiero <span>→</span></button></article>
+</div>
+<div class="section-title"><div><h2>Actividad y accesos rápidos</h2><p>Atajos para continuar con tus actividades.</p></div></div>
+<div class="lower-grid">
+<section class="panel"><div class="panel-head"><h3>Resumen de actividad</h3><span>Se actualiza al volver al centro</span></div><div class="activity" id="activityList">
+<div class="activity-row"><span class="activity-icon">▦</span><div><strong>University Hub</strong><small>Configura tu perfil y agrega tus materias.</small></div><span class="activity-value">Pendiente</span></div>
+<div class="activity-row"><span class="activity-icon">⌘</span><div><strong>Ciencia de Datos</strong><small>Inicia una práctica de tu ruta de aprendizaje.</small></div><span class="activity-value">Pendiente</span></div>
+<div class="activity-row"><span class="activity-icon">▤</span><div><strong>Finanzas</strong><small>Importa un archivo para generar tu primer análisis.</small></div><span class="activity-value">Pendiente</span></div>
+</div><div class="panel-note"><strong>Sobre tus datos:</strong> este resumen lee únicamente indicadores guardados localmente. El respaldo de Supabase se administra desde el panel de nube de cada aplicación; este tablero no afirma que la sincronización esté activa.</div></section>
+<section class="panel"><div class="panel-head"><h3>Accesos rápidos</h3><span>Ir directamente</span></div><div class="quick-grid">
+<button class="quick" data-view="university"><strong>＋ Nueva tarea</strong><small>Organiza una entrega o examen</small></button>
+<button class="quick" data-view="university"><strong>▤ Ver calificaciones</strong><small>Consulta tu avance académico</small></button>
+<button class="quick" data-view="data"><strong>⌘ Calculadora estadística</strong><small>Analiza un conjunto de datos</small></button>
+<button class="quick" data-view="finance"><strong>↥ Importar movimientos</strong><small>Abre el analizador financiero</small></button>
+</div></section>
+</div>
+</section>
+<section id="appView" class="frame-panel hidden" aria-label="Aplicación seleccionada"><iframe id="appFrame" title="Herramienta RealRata" loading="lazy"></iframe></section>
 </main>
 </div>
 <script>
-const tabs=[...document.querySelectorAll('.tab[data-tab]')];
-const panels={home:document.getElementById('panel-home'),university:document.getElementById('panel-university'),data:document.getElementById('panel-data'),finance:document.getElementById('panel-finance')};
-function activate(name){
-  if(!panels[name])name='university';
-  tabs.forEach(t=>{const active=t.dataset.tab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
-  Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===name));
-  const frame=panels[name].querySelector('iframe');
-  if(!frame.hasAttribute('src') && frame.dataset.src)frame.setAttribute('src',frame.dataset.src);
-  history.replaceState(null,'','#'+name);
+(()=>{'use strict';
+const views={home:{label:'Centro de control'},university:{label:'University Hub',url:'frontend/?embedded=1'},data:{label:'Ciencia de Datos',url:'https://realrata.github.io/mi-camino-en-ciencia-de-datos/?embedded=1'},finance:{label:'Finanzas',url:'finanzas/?embedded=1'}};
+const sidebar=document.getElementById('sidebar'),home=document.getElementById('homeView'),appView=document.getElementById('appView'),frame=document.getElementById('appFrame'),crumb=document.getElementById('crumb');
+let current='home';
+function openView(name){if(!views[name])return;current=name;document.querySelectorAll('[data-view]').forEach(el=>{if(el.matches('.nav button'))el.classList.toggle('active',el.dataset.view===name)});crumb.textContent=views[name].label;const isHome=name==='home';home.classList.toggle('hidden',!isHome);appView.classList.toggle('hidden',isHome);if(!isHome){if(frame.dataset.view!==name){frame.src=views[name].url;frame.dataset.view=name;}frame.title=views[name].label;}history.replaceState(null,'',name==='home'?'#inicio':'#'+name);sidebar.classList.remove('open');document.getElementById('menuToggle').setAttribute('aria-expanded','false');}
+document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openView(el.dataset.view)}));
+document.getElementById('menuToggle').addEventListener('click',()=>{const open=sidebar.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',String(open));});
+function read(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch(_){return fallback}}
+function updateDashboard(){
+const profiles=read('uh-profiles',[]),activeId=localStorage.getItem('uh-active-profile')||'',profile=Array.isArray(profiles)?(profiles.find(p=>p.id===activeId)||profiles[0]):null,workspace=profile?.workspace||read('uh-data',null),subjects=Array.isArray(workspace?.subjects)?workspace.subjects:[],tasks=Array.isArray(workspace?.tasks)?workspace.tasks:[],pending=tasks.filter(t=>!t.done&&!t.completed).length;
+const lessons=read('data-quest-practicas-v2',{}),lessonCount=lessons&&typeof lessons==='object'?Object.values(lessons).filter(Boolean).length:0,route=read('datos-desde-cero-route-v1',{}),routeCount=route&&typeof route==='object'?Object.values(route).filter(Boolean).length:0;
+const finance=read('realrata-finanzas-backup-v1',null),movements=Array.isArray(finance?.movements)?finance.movements.length:0;
+const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+set('metricSubjects',subjects.length);set('metricSubjectsHint',profile?(workspace?.profile?.career||profile.career||'Perfil académico activo'):'Configura tu perfil académico');
+set('metricTasks',pending);set('metricTasksHint',tasks.length?tasks.length+' registradas en total':'Sin tareas registradas');
+set('metricLessons',lessonCount);set('metricLessonsHint',routeCount+' etapas dominadas de 8');
+set('metricFinance',movements);set('metricFinanceHint',finance?.fileName||'Importa un archivo en Finanzas');
+set('universityStatus',profile?'Perfil configurado':'Listo para configurar');set('universityMeta',profile?(workspace?.profile?.career||profile.career||'Perfil académico'):'Crea tu primer perfil');
+set('dataStatus',lessonCount?'Aprendizaje en marcha':'Listo para aprender');set('dataMeta',lessonCount+' prácticas · '+routeCount+'/8 etapas');
+set('financeStatus',movements?'Datos disponibles':'Listo para analizar');set('financeMeta',movements+' movimientos guardados');
+const activity=[];
+activity.push({icon:'▦',title:'University Hub',desc:profile?(profile.label||profile.career||'Perfil activo')+' · '+subjects.length+' materias · '+pending+' tareas pendientes':'Configura tu perfil y agrega tus materias.',value:profile?'Configurado':'Pendiente'});
+activity.push({icon:'⌘',title:'Ciencia de Datos',desc:lessonCount+' prácticas completadas y '+routeCount+' etapas dominadas.',value:lessonCount?'En progreso':'Pendiente'});
+activity.push({icon:'▤',title:'Finanzas',desc:movements?(finance.fileName||'Archivo importado')+' · '+movements+' movimientos':'Importa un archivo para generar tu primer análisis.',value:movements?'Con datos':'Pendiente'});
+document.getElementById('activityList').innerHTML=activity.map(x=>'<div class="activity-row"><span class="activity-icon">'+x.icon+'</span><div><strong>'+x.title+'</strong><small>'+x.desc.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</small></div><span class="activity-value">'+x.value+'</span></div>').join('');
 }
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(t.dataset.tab));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;tabs[next].focus();activate(tabs[next].dataset.tab);}});});
-document.querySelectorAll('[data-tab]').forEach(button=>{if(!button.classList.contains('tab'))button.addEventListener('click',()=>activate(button.dataset.tab));});
-window.addEventListener('hashchange',()=>{const key=location.hash.slice(1);if(panels[key])activate(key);});
-const initial=location.hash.slice(1);if(initial&&panels[initial])activate(initial);else activate('home');
+const date=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());document.getElementById('today').textContent=date.charAt(0).toUpperCase()+date.slice(1);
+window.addEventListener('storage',updateDashboard);window.addEventListener('focus',updateDashboard);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDashboard()});
+const initial=location.hash.slice(1);openView(views[initial]?initial:'home');updateDashboard();
+})();
 </script>
 </body>
 </html>
