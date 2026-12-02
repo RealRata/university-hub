@@ -309,9 +309,25 @@ $("#career-list").addEventListener("click", (event) => {
   data.profile.career = button.dataset.career;
   save(); render(); go("profile");
 });
-function openTaskDialog() { $("#task-dialog").showModal(); }
-$("#new-task").addEventListener("click", openTaskDialog);
-$("#add-task-2").addEventListener("click", openTaskDialog);
+function openTaskDialog() {
+  const dialog = $("#task-dialog");
+  if (!dialog) return;
+  if (!dialog.open) {
+    try {
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    } catch (error) {
+      dialog.setAttribute("open", "");
+    }
+  }
+  const date = $("#task-date");
+  if (date && !date.value) date.value = iso(today);
+  $("#task-title")?.focus();
+}
+$("#new-task").type = "button";
+$("#add-task-2").type = "button";
+$("#new-task").onclick = openTaskDialog;
+$("#add-task-2").onclick = openTaskDialog;
 $("#add-subject").addEventListener("click", () => $("#subject-dialog").showModal());
 $("#cancel-task").addEventListener("click", () => $("#task-dialog").close());
 $("#cancel-subject").addEventListener("click", () => $("#subject-dialog").close());
