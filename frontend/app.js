@@ -301,7 +301,7 @@ function go(view) {
   $("#subtitle").textContent = labels[view][2];
 }
 $$("[data-view]").forEach((button) => button.addEventListener("click", () => go(button.dataset.view)));
-$("[data-go]").forEach((button) => button.addEventListener("click", () => go(button.dataset.go)));
+$$("[data-go]").forEach((button) => button.addEventListener("click", () => go(button.dataset.go)));
 $("#guide-steps").addEventListener("click", (event) => { const button = event.target.closest("[data-guide-go]"); if (button) go(button.dataset.guideGo); });
 $("#career-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-career]");
