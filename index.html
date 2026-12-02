@@ -26,6 +26,16 @@ main{min-width:0;min-height:100vh}.topbar{height:68px;padding:0 clamp(18px,3vw,4
 @media(max-width:1100px){.shell{grid-template-columns:215px minmax(0,1fr)}.sidebar{padding-inline:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:1fr 1fr}.apps .app-card:last-child{grid-column:span 2;min-height:185px}}
 @media(max-width:760px){.shell{display:block}.sidebar{position:fixed;z-index:30;left:0;top:0;bottom:0;width:260px;height:100dvh;transform:translateX(-105%);transition:transform .2s;box-shadow:18px 0 40px #0007}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.topbar{height:60px;padding:0 14px}.date-label{display:none}.content{padding:23px 15px}.welcome{align-items:flex-start;flex-direction:column}.welcome-actions{width:100%}.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:22px}.apps{grid-template-columns:1fr}.apps .app-card:last-child{grid-column:auto}.app-card{min-height:195px}.lower-grid{grid-template-columns:1fr}.frame-panel{height:calc(100dvh - 60px);min-height:480px}.status-pill{font-size:9px}}
 @media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:20px}.status-pill{display:none}}
+
+/* Centro de respaldos: acceso claro a la gestión de cada módulo */
+.sync-center{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:13px;margin-top:14px}
+.sync-list{display:grid;gap:8px}.sync-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#202833;min-width:0}
+.sync-item .sync-symbol{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:#ffffff0a;color:var(--mint);font-size:16px}
+.sync-item strong{display:block;font-size:11px}.sync-item small{display:block;margin-top:3px;color:var(--muted);font-size:9px;line-height:1.5}
+.sync-item button{margin-left:auto;flex:none;border:1px solid #465448;border-radius:8px;padding:8px 10px;background:#293a36;color:#b9e5d5;font-size:10px;font-weight:700}
+.sync-item button:hover{background:#344b44}.sync-explainer{padding:16px;border:1px solid #45564f;border-radius:12px;background:linear-gradient(145deg,#202d2b,#1a2429)}
+.sync-explainer h3{margin:0 0 7px;font-size:12px}.sync-explainer p{margin:0;color:#b1c1bc;font-size:10px;line-height:1.7}.sync-explainer .btn{margin-top:12px}
+@media(max-width:850px){.sync-center{grid-template-columns:1fr}}@media(max-width:520px){.sync-item{align-items:flex-start;flex-wrap:wrap}.sync-item button{margin-left:46px}}
 </style>
 </head>
 <body>
@@ -41,7 +51,7 @@ main{min-width:0;min-height:100vh}.topbar{height:68px;padding:0 clamp(18px,3vw,4
 <div class="side-bottom"><strong>Un espacio. Tres herramientas.</strong><p>Organiza tu vida académica, desarrolla habilidades con datos y toma mejores decisiones financieras.</p></div>
 </aside>
 <main>
-<header class="topbar"><div class="top-actions"><button class="mobile-menu" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button><div class="crumb">REALRATA <span> / </span><b id="crumb">Centro de control</b></div></div><div class="top-actions"><span class="date-label" id="today"></span><span class="status-pill"><i class="dot"></i>Espacio disponible</span></div></header>
+<header class="topbar"><div class="top-actions"><button class="mobile-menu" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button><div class="crumb">REALRATA <span> / </span><b id="crumb">Centro de control</b></div></div><div class="top-actions"><span class="date-label" id="today"></span><span class="status-pill"><i class="dot"></i>Centro de control</span></div></header>
 <section id="homeView" class="content">
 <div class="welcome"><div><span class="eyebrow">TU ESPACIO PERSONAL</span><h1>Todo bajo control.<br><span>Un solo espacio.</span></h1><p>Tu centro de trabajo para estudiar, analizar información y administrar tus finanzas. Continúa donde te quedaste.</p></div><div class="welcome-actions"><button class="btn" data-view="university">＋ Organizar semestre</button><button class="btn primary" data-view="data">Abrir laboratorio ↗</button></div></div>
 <div class="section-title"><div><h2>Tu panorama</h2><p>Indicadores calculados con los datos guardados en este navegador.</p></div></div>
