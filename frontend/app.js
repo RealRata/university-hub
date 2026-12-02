@@ -310,31 +310,32 @@ $("#career-list").addEventListener("click", (event) => {
   save(); render(); go("profile");
 });
 function openTaskDialog() {
-  const dialog = $("#task-dialog");
-  if (!dialog) return;
-  if (!dialog.open) {
-    try {
-      if (typeof dialog.showModal === "function") dialog.showModal();
-      else dialog.setAttribute("open", "");
-    } catch (error) {
-      dialog.setAttribute("open", "");
-    }
-  }
+  const panel = $("#task-dialog");
+  if (!panel) return;
+  panel.hidden = false;
   const date = $("#task-date");
   if (date && !date.value) date.value = iso(today);
-  $("#task-title")?.focus();
+  window.setTimeout(() => $("#task-title")?.focus(), 0);
+}
+function closeTaskDialog() {
+  const panel = $("#task-dialog");
+  if (panel) panel.hidden = true;
 }
 $("#new-task").type = "button";
 $("#add-task-2").type = "button";
-$("#new-task").onclick = openTaskDialog;
-$("#add-task-2").onclick = openTaskDialog;
+document.addEventListener("click", (event) => {
+  if (event.target.closest("#new-task, #add-task-2")) {
+    event.preventDefault();
+    openTaskDialog();
+  }
+});
 $("#add-subject").addEventListener("click", () => $("#subject-dialog").showModal());
-$("#cancel-task").addEventListener("click", () => $("#task-dialog").close());
+$("#cancel-task").addEventListener("click", closeTaskDialog);
 $("#cancel-subject").addEventListener("click", () => $("#subject-dialog").close());
 $("#task-form").addEventListener("submit", (event) => {
   event.preventDefault();
   data.tasks.push({title:$("#task-title").value,subject:$("#task-subject").value,date:$("#task-date").value,done:false});
-  save(); render(); $("#task-dialog").close(); event.target.reset();
+  save(); render(); closeTaskDialog(); event.target.reset();
 });
 $("#subject-form").addEventListener("submit", (event) => {
   event.preventDefault();
