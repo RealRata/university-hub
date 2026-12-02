@@ -323,6 +323,8 @@ function closeTaskDialog() {
 }
 $("#new-task").type = "button";
 $("#add-task-2").type = "button";
+$("#new-task").addEventListener("click", openTaskDialog);
+$("#add-task-2").addEventListener("click", openTaskDialog);
 document.addEventListener("click", (event) => {
   if (event.target.closest("#new-task, #add-task-2")) {
     event.preventDefault();
@@ -334,7 +336,8 @@ $("#cancel-task").addEventListener("click", closeTaskDialog);
 $("#cancel-subject").addEventListener("click", () => $("#subject-dialog").close());
 $("#task-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  data.tasks.push({title:$("#task-title").value,subject:$("#task-subject").value,date:$("#task-date").value,done:false});
+  data.tasks = Array.isArray(data.tasks) ? data.tasks : [];
+  data.tasks.push({title:$("#task-title").value.trim(),subject:$("#task-subject").value.trim(),date:$("#task-date").value,done:false});
   save(); render(); closeTaskDialog(); event.target.reset();
 });
 $("#subject-form").addEventListener("submit", (event) => {
