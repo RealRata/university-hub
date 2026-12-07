@@ -234,3 +234,15 @@ body.dark .notice{color:var(--muted)}
 .task-filters{display:flex;gap:10px;margin:0 0 12px}.task-filters input,.task-filters select{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}.task-filters input{flex:1}.task-filters select{min-width:190px}@media(max-width:640px){.task-filters{flex-direction:column}.task-filters select{width:100%}}
 
 .subject-actions{display:flex;gap:8px;margin-top:12px}.subject-actions button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 10px;border-radius:7px}.subject-actions button:last-child{color:#c87878}
+
+/* Seguimiento de evaluaciones por materia */
+.assessment-history{margin:14px 0;padding:12px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.assessment-history>strong{display:block;font-size:11px;margin-bottom:7px}
+.assessment-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11px}
+.assessment-row:last-of-type{border-bottom:0}
+.assessment-row>span:first-child{min-width:0;display:grid;gap:4px}
+.assessment-row small,.assessment-note,.assessment-empty{color:var(--muted);font-size:10px;line-height:1.5}
+.assessment-row button{border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--text);padding:4px 6px;font-size:10px}
+.assessment-row button:last-child{color:#c87878}
+.assessment-note{display:block;margin-top:8px}
+.assessment-help{font-size:11px;line-height:1.5;color:var(--muted)}
