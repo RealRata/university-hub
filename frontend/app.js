@@ -61,7 +61,7 @@ let lastCurriculumRenderKey = null;
 
 const emptyWorkspace = (profile = {}) => ({
   profile: { name: profile.name || "", university: "Universidad Nacional Autónoma de México (UNAM)", career: profile.career || "", semester: Number(profile.semester) || 1, approved: 0, total: 0 },
-  subjects: [], tasks: [], planProgress: {}, curriculumSemester: "all"
+  subjects: [], tasks: [], goals: [], schedule: [], planProgress: {}, curriculumSemester: "all"
 });
 let profiles = [];
 let activeProfileId = localStorage.getItem("uh-active-profile") || "";
@@ -421,11 +421,13 @@ $("#unam-curriculum").addEventListener("change", (event) => {
 function renderStudySchedule() {
   const root=$("#weekly-schedule"); if(!root)return;
   const days=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
-  root.innerHTML=days.map(day=>{const items=data.schedule.map((item,index)=>({item,index})).filter(x=>x.item.day===day).sort((a,b)=>(a.item.time||"").localeCompare(b.item.time||""));return '<section class="schedule-day"><h3>'+day+'</h3>'+(items.length?items.map(({item,index})=>'<article class="schedule-entry"><time>'+escapeHTML(item.time||"")+'</time><span><b>'+escapeHTML(item.subject||"Actividad")+'</b><small>'+escapeHTML(item.location||"Sin aula")+'</small></span><button type="button" data-delete-schedule="'+index+'" aria-label="Eliminar horario">×</button></article>').join(""):'<p class="muted">Sin actividades</p>')+'</section>';}).join("");
+  const schedule=Array.isArray(data.schedule)?data.schedule:[];
+  root.innerHTML=days.map(day=>{const items=schedule.map((item,index)=>({item,index})).filter(x=>x.item.day===day).sort((a,b)=>(a.item.time||"").localeCompare(b.item.time||""));return '<section class="schedule-day"><h3>'+day+'</h3>'+(items.length?items.map(({item,index})=>'<article class="schedule-entry"><time>'+escapeHTML(item.time||"")+'</time><span><b>'+escapeHTML(item.subject||"Actividad")+'</b><small>'+escapeHTML(item.location||"Sin aula")+'</small></span><button type="button" data-delete-schedule="'+index+'" aria-label="Eliminar horario">×</button></article>').join(""):'<p class="muted">Sin actividades</p>')+'</section>';}).join("");
 }
 function renderStudyGoalsAndStats() {
   const goalsRoot=$("#study-goals-list");
-  if(goalsRoot)goalsRoot.innerHTML=data.goals.map((goal,index)=>'<article class="goal-row"><label><input type="checkbox" data-goal-done="'+index+'"'+(goal.done?" checked":"")+'> <span><b>'+escapeHTML(goal.title)+'</b><small>'+(goal.date?'Fecha objetivo: '+escapeHTML(goal.date):'Sin fecha límite')+'</small></span></label><button type="button" data-delete-goal="'+index+'" aria-label="Eliminar meta">×</button></article>').join("")||'<p class="muted">Aún no has creado metas. Define un objetivo pequeño y medible.</p>';
+  const goals=Array.isArray(data.goals)?data.goals:[];
+  if(goalsRoot)goalsRoot.innerHTML=goals.map((goal,index)=>'<article class="goal-row"><label><input type="checkbox" data-goal-done="'+index+'"'+(goal.done?" checked":"")+'> <span><b>'+escapeHTML(goal.title)+'</b><small>'+(goal.date?'Fecha objetivo: '+escapeHTML(goal.date):'Sin fecha límite')+'</small></span></label><button type="button" data-delete-goal="'+index+'" aria-label="Eliminar meta">×</button></article>').join("")||'<p class="muted">Aún no has creado metas. Define un objetivo pequeño y medible.</p>';
   const stats=$("#academic-stats");
   if(stats){const assessments=data.subjects.flatMap(s=>Array.isArray(s.assessments)?s.assessments:[]),completed=data.tasks.filter(t=>t.done).length,total=data.tasks.length,done=data.goals.filter(g=>g.done).length,goalTotal=data.goals.length,grades=data.subjects.map(effectiveGrade).filter(g=>g!==null&&Number.isFinite(g)),mean=grades.length?(grades.reduce((s,g)=>s+g,0)/grades.length).toFixed(2):"—",strong=grades.filter(g=>g>=8).length;
   stats.innerHTML='<div class="stats-grid"><article><strong>'+mean+'</strong><small>Promedio general</small></article><article><strong>'+data.subjects.length+'</strong><small>Materias registradas</small></article><article><strong>'+assessments.length+'</strong><small>Evaluaciones</small></article><article><strong>'+completed+'/'+total+'</strong><small>Tareas completadas</small></article><article><strong>'+done+'/'+goalTotal+'</strong><small>Metas cumplidas</small></article><article><strong>'+strong+'</strong><small>Materias con 8 o más</small></article></div>';}
