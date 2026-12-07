@@ -80,6 +80,10 @@ if (!Array.isArray(profiles) || !profiles.length) {
 let activeRecord = profiles.find((item) => item.id === activeProfileId) || profiles[0];
 activeProfileId = activeRecord.id;
 let data = activeRecord.workspace || emptyWorkspace({ name: activeRecord.label, career: activeRecord.career });
+data.goals = Array.isArray(data.goals) ? data.goals : [];
+data.schedule = Array.isArray(data.schedule) ? data.schedule : [];
+data.subjects.forEach(subject => { subject.resources = Array.isArray(subject.resources) ? subject.resources : []; subject.notes = subject.notes || ""; });
+
 const persistProfiles = () => {
   activeRecord.workspace = data;
   activeRecord.label = data.profile.name || data.profile.career || "Mi perfil";
@@ -292,7 +296,10 @@ function render() {
     const modeWarning = weightedCount && unweightedCount ? '<small class="assessment-warning">Hay evaluaciones con y sin ponderación. Usa un solo método para que el cálculo sea consistente.</small>' : '';
     const history = assessments.length ? '<div class="assessment-history"><strong>Evaluaciones (' + assessments.length + ')</strong>' + assessments.map((item,itemIndex) => '<div class="assessment-row"><span><b>' + escapeHTML(item.name) + '</b><small>' + escapeHTML(item.date || "Sin fecha") + ' · ' + (Number(item.weight) > 0 ? Number(item.weight) + '% del promedio' : 'sin ponderación') + '</small></span><span>' + Number(item.score).toFixed(1) + '/10 <button type="button" data-edit-assessment="' + index + ':' + itemIndex + '" aria-label="Editar evaluación">Editar</button> <button type="button" data-delete-assessment="' + index + ':' + itemIndex + '" aria-label="Eliminar evaluación">×</button></span></div>').join("") + '<small class="assessment-note">' + (weightTotal > 0 ? 'Ponderación registrada: ' + weightTotal + '% · falta por evaluar: ' + Math.max(0,100-weightTotal) + '%.' : 'Promedio simple de las evaluaciones registradas.') + '</small>' + modeWarning + '</div>' : '<p class="assessment-empty">Aún no hay evaluaciones registradas.</p>';
     const simulator = assessments.length ? '<section class="grade-simulator"><strong>Simulador de calificación</strong><div class="simulator-fields"><label>Meta (0–10)<input type="number" min="0" max="10" step=".1" value="8" data-target-grade="' + index + '"></label>' + (weightedCount ? '<span class="simulator-context">Calcula la nota necesaria en el ' + Math.max(0,100-weightTotal) + '% restante.</span>' : '<label>Evaluaciones restantes<input type="number" min="1" max="20" step="1" value="1" data-future-count="' + index + '"></label>') + '</div><p class="simulator-result" data-simulator-result="' + index + '" aria-live="polite">Calculando…</p></section>' : '';
-    return '<article class="subject-card" data-subject-card="' + index + '"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Promedio: " + gradeText + '</p>' + history + simulator + '<div class="subject-actions"><button type="button" data-add-assessment="' + index + '">＋ Evaluación</button><button type="button" data-edit-subject="' + index + '">Editar materia</button><button type="button" data-delete-subject="' + index + '">Eliminar</button></div></article>';
+    const resources = Array.isArray(subject.resources) ? subject.resources : [];
+    const resourceMarkup = resources.map((resource,resourceIndex) => '<div class="subject-resource"><a href="' + escapeHTML(resource.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(resource.title || resource.url) + ' ↗</a><button type="button" data-delete-resource="' + index + ':' + resourceIndex + '" aria-label="Eliminar recurso">×</button></div>').join("");
+    const notesMarkup = '<details class="subject-notes"><summary>Apuntes y recursos</summary><label>Notas de esta materia<textarea data-subject-notes="' + index + '" rows="3" placeholder="Fórmulas, temas por repasar, dudas…">' + escapeHTML(subject.notes || "") + '</textarea></label><div class="resource-add"><input type="text" data-resource-title="' + index + '" placeholder="Nombre del recurso"><input type="url" data-resource-url="' + index + '" placeholder="https://…"><button type="button" data-add-resource="' + index + '">Añadir enlace</button></div><div class="subject-resources">' + resourceMarkup + '</div><small class="assessment-note">Los apuntes y enlaces se guardan en este perfil.</small></details>';
+    return '<article class="subject-card" data-subject-card="' + index + '"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Promedio: " + gradeText + '</p>' + history + simulator + notesMarkup + '<div class="subject-actions"><button type="button" data-add-assessment="' + index + '">＋ Evaluación</button><button type="button" data-edit-subject="' + index + '">Editar materia</button><button type="button" data-delete-subject="' + index + '">Eliminar</button></div></article>';
   }).join("") || '<div class="empty-state">Todavía no hay materias. Añade las asignaturas de tu semestre para comenzar.</div>';
   $("#task-subject-options").innerHTML = data.subjects.map((subject) => '<option value="' + escapeHTML(subject.name) + '"></option>').join("");
   updateGradeSimulators();
@@ -308,6 +315,9 @@ function render() {
   const blanks = Array.from({length:firstDay}, () => '<div class="day"></div>').join("");
   const dates = Array.from({length:days}, (_,index) => '<div class="day">' + (index + 1) + "</div>").join("");
   $("#calendar-grid").innerHTML = headers + blanks + dates;
+  renderStudySchedule();
+  renderStudyGoalsAndStats();
+
   $("#name").value = data.profile.name;
   $("#university").value = data.profile.university;
   $("#career").value = data.profile.career;
@@ -408,6 +418,18 @@ $("#unam-curriculum").addEventListener("change", (event) => {
   data.planProgress[key] = event.target.checked;
   save(); renderCurriculum();
 });
+function renderStudySchedule() {
+  const root=$("#weekly-schedule"); if(!root)return;
+  const days=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+  root.innerHTML=days.map(day=>{const items=data.schedule.map((item,index)=>({item,index})).filter(x=>x.item.day===day).sort((a,b)=>(a.item.time||"").localeCompare(b.item.time||""));return '<section class="schedule-day"><h3>'+day+'</h3>'+(items.length?items.map(({item,index})=>'<article class="schedule-entry"><time>'+escapeHTML(item.time||"")+'</time><span><b>'+escapeHTML(item.subject||"Actividad")+'</b><small>'+escapeHTML(item.location||"Sin aula")+'</small></span><button type="button" data-delete-schedule="'+index+'" aria-label="Eliminar horario">×</button></article>').join(""):'<p class="muted">Sin actividades</p>')+'</section>';}).join("");
+}
+function renderStudyGoalsAndStats() {
+  const goalsRoot=$("#study-goals-list");
+  if(goalsRoot)goalsRoot.innerHTML=data.goals.map((goal,index)=>'<article class="goal-row"><label><input type="checkbox" data-goal-done="'+index+'"'+(goal.done?" checked":"")+'> <span><b>'+escapeHTML(goal.title)+'</b><small>'+(goal.date?'Fecha objetivo: '+escapeHTML(goal.date):'Sin fecha límite')+'</small></span></label><button type="button" data-delete-goal="'+index+'" aria-label="Eliminar meta">×</button></article>').join("")||'<p class="muted">Aún no has creado metas. Define un objetivo pequeño y medible.</p>';
+  const stats=$("#academic-stats");
+  if(stats){const assessments=data.subjects.flatMap(s=>Array.isArray(s.assessments)?s.assessments:[]),completed=data.tasks.filter(t=>t.done).length,total=data.tasks.length,done=data.goals.filter(g=>g.done).length,goalTotal=data.goals.length,grades=data.subjects.map(effectiveGrade).filter(g=>g!==null&&Number.isFinite(g)),mean=grades.length?(grades.reduce((s,g)=>s+g,0)/grades.length).toFixed(2):"—",strong=grades.filter(g=>g>=8).length;
+  stats.innerHTML='<div class="stats-grid"><article><strong>'+mean+'</strong><small>Promedio general</small></article><article><strong>'+data.subjects.length+'</strong><small>Materias registradas</small></article><article><strong>'+assessments.length+'</strong><small>Evaluaciones</small></article><article><strong>'+completed+'/'+total+'</strong><small>Tareas completadas</small></article><article><strong>'+done+'/'+goalTotal+'</strong><small>Metas cumplidas</small></article><article><strong>'+strong+'</strong><small>Materias con 8 o más</small></article></div>';}
+}
 function updateGradeSimulators() {
   $("#subjects-list [data-subject-card]").forEach(card => {
     const index = Number(card.dataset.subjectCard);
@@ -458,7 +480,12 @@ function openAssessmentDialog(subjectIndex, assessmentIndex = "") {
   $("#assessment-dialog h2").textContent = item ? "Editar evaluación" : "Nueva evaluación";
   $("#assessment-dialog").showModal();
 }
+$("#subjects-list").addEventListener("input",event=>{const field=event.target.closest("[data-subject-notes]");if(field){const s=data.subjects[Number(field.dataset.subjectNotes)];if(s){s.notes=field.value;save();}}});
 $("#subjects-list").addEventListener("click", (event) => {
+  const addResource=event.target.closest("[data-add-resource]");
+  if(addResource){const index=Number(addResource.dataset.addResource),card=addResource.closest("[data-subject-card]"),subject=data.subjects[index],title=card.querySelector("[data-resource-title]").value.trim(),url=card.querySelector("[data-resource-url]").value.trim();if(!subject||!url)return;if(!/^https?:\/\//i.test(url)){alert("El enlace debe comenzar con http:// o https://");return;}subject.resources=Array.isArray(subject.resources)?subject.resources:[];subject.resources.push({title:title||url,url});save();render();return;}
+  const removeResource=event.target.closest("[data-delete-resource]");
+  if(removeResource){const [si,ri]=removeResource.dataset.deleteResource.split(":").map(Number);data.subjects[si]?.resources?.splice(ri,1);save();render();return;}
   const addAssessment = event.target.closest("[data-add-assessment]");
   if (addAssessment) { openAssessmentDialog(Number(addAssessment.dataset.addAssessment)); return; }
   const editAssessment = event.target.closest("[data-edit-assessment]");
@@ -487,6 +514,11 @@ $("#assessment-form").addEventListener("submit", (event) => {
   if (existingIndex !== "") subject.assessments[Number(existingIndex)] = item; else subject.assessments.push(item);
   save(); render(); $("#assessment-dialog").close();
 });
+$("#schedule-form").addEventListener("submit",event=>{event.preventDefault();const form=event.target;data.schedule.push({day:form.elements.day.value,time:form.elements.time.value,subject:form.elements.subject.value.trim(),location:form.elements.location.value.trim()});save();renderStudySchedule();form.reset();});
+$("#weekly-schedule").addEventListener("click",event=>{const b=event.target.closest("[data-delete-schedule]");if(!b)return;data.schedule.splice(Number(b.dataset.deleteSchedule),1);save();renderStudySchedule();});
+$("#goal-form").addEventListener("submit",event=>{event.preventDefault();const form=event.target;data.goals.push({title:form.elements.title.value.trim(),date:form.elements.date.value,done:false});save();renderStudyGoalsAndStats();form.reset();});
+$("#study-goals-list").addEventListener("change",event=>{const input=event.target.closest("[data-goal-done]");if(!input)return;const goal=data.goals[Number(input.dataset.goalDone)];if(goal)goal.done=input.checked;save();renderStudyGoalsAndStats();});
+$("#study-goals-list").addEventListener("click",event=>{const b=event.target.closest("[data-delete-goal]");if(!b)return;data.goals.splice(Number(b.dataset.deleteGoal),1);save();renderStudyGoalsAndStats();});
 $("#task-search").addEventListener("input", render);
 $("#task-filter").addEventListener("change", render);
 $("#tasks-list").addEventListener("click", (event) => {
