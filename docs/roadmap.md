@@ -52,3 +52,8 @@
 - [ ] Monitoreo, copias de seguridad y documentación operativa.
 - [ ] Despliegue del backend y base de datos.
 - [ ] Política de privacidad y términos de uso.
+
+- [x] Apuntes y enlaces de recursos guardados por materia.
+- [x] Horario semanal editable por perfil.
+- [x] Metas de estudio con fecha y seguimiento de cumplimiento.
+- [x] Panel de estadísticas académicas calculadas desde los datos del perfil.
