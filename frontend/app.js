@@ -136,9 +136,20 @@ const pct = () => {
   if (stats) return stats.percent;
   return data.profile.total > 0 && data.profile.approved > 0 ? Math.min(100, Math.round(data.profile.approved / data.profile.total * 100)) : 0;
 };
+function assessmentAverage(subject) {
+  const items = Array.isArray(subject.assessments) ? subject.assessments.filter((item) => Number.isFinite(Number(item.score)) && item.score !== "") : [];
+  if (!items.length) return null;
+  const weights = items.reduce((sum,item) => sum + (Number(item.weight) || 0), 0);
+  if (weights > 0) return items.reduce((sum,item) => sum + Number(item.score) * (Number(item.weight) || 0), 0) / weights;
+  return items.reduce((sum,item) => sum + Number(item.score), 0) / items.length;
+}
+const effectiveGrade = (subject) => {
+  const calculated = assessmentAverage(subject);
+  return calculated === null ? (subject.grade === null || subject.grade === "" || subject.grade === undefined ? null : Number(subject.grade)) : calculated;
+};
 const avg = () => {
-  const grades = data.subjects.map((subject) => subject.grade).filter((grade) => grade !== null && grade !== "" && Number.isFinite(Number(grade)));
-  return grades.length ? (grades.reduce((sum, grade) => sum + Number(grade), 0) / grades.length).toFixed(1) : "—";
+  const grades = data.subjects.map(effectiveGrade).filter((grade) => grade !== null && Number.isFinite(grade));
+  return grades.length ? (grades.reduce((sum, grade) => sum + grade, 0) / grades.length).toFixed(1) : "—";
 };
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -271,13 +282,20 @@ function render() {
   $("#quick-task-count").textContent = pending.length + (pending.length === 1 ? " pendiente" : " pendientes");
   $("#quick-task-items").innerHTML = quickTasks.map((task) => '<button type="button" class="quick-task-item" data-go="tasks"><span class="quick-task-dot"></span><span class="quick-task-copy"><strong>' + escapeHTML(task.title) + '</strong><small>' + escapeHTML(task.subject || "Sin materia") + " · " + escapeHTML(task.date || "Sin fecha") + '</small></span><span class="quick-task-arrow">›</span></button>').join("") || '<span class="quick-task-empty">No tienes tareas pendientes. ¡Vas al día!</span>';
   $("#subject-summary").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + '</b><span>' + Number(subject.credits) + " créditos · " + (subject.grade ?? "—") + "</span></div>").join("") || "<p>Aún no agregas materias.</p>";
-  $("#subjects-list").innerHTML = data.subjects.map((subject,index) => '<article class="subject-card"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Calificación: " + (subject.grade ?? "Sin calificar") + '</p><div class="subject-actions"><button type="button" data-edit-subject="' + index + '">Editar</button><button type="button" data-delete-subject="' + index + '">Eliminar</button></div></article>').join("") || '<div class="empty-state">Todavía no hay materias. Añade las asignaturas de tu semestre para comenzar.</div>';
+  $("#subjects-list").innerHTML = data.subjects.map((subject,index) => {
+    const assessments = Array.isArray(subject.assessments) ? subject.assessments : [];
+    const calculated = assessmentAverage(subject);
+    const gradeText = calculated === null ? (subject.grade ?? "Sin calificar") : calculated.toFixed(2) + "/10";
+    const weightTotal = assessments.reduce((sum,item) => sum + (Number(item.weight) || 0), 0);
+    const history = assessments.length ? '<div class="assessment-history"><strong>Evaluaciones (' + assessments.length + ')</strong>' + assessments.map((item,itemIndex) => '<div class="assessment-row"><span><b>' + escapeHTML(item.name) + '</b><small>' + escapeHTML(item.date || "Sin fecha") + ' · ' + (Number(item.weight) > 0 ? Number(item.weight) + '% del promedio' : 'sin ponderación') + '</small></span><span>' + Number(item.score).toFixed(1) + '/10 <button type="button" data-edit-assessment="' + index + ':' + itemIndex + '" aria-label="Editar evaluación">Editar</button> <button type="button" data-delete-assessment="' + index + ':' + itemIndex + '" aria-label="Eliminar evaluación">×</button></span></div>').join("") + '<small class="assessment-note">' + (weightTotal > 0 ? 'Ponderación registrada: ' + weightTotal + '% · el promedio usa las ponderaciones registradas.' : 'Promedio simple de las evaluaciones registradas.') + '</small></div>' : '<p class="assessment-empty">Aún no hay evaluaciones registradas.</p>';
+    return '<article class="subject-card"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Promedio: " + gradeText + '</p>' + history + '<div class="subject-actions"><button type="button" data-add-assessment="' + index + '">＋ Evaluación</button><button type="button" data-edit-subject="' + index + '">Editar materia</button><button type="button" data-delete-subject="' + index + '">Eliminar</button></div></article>';
+  }).join("") || '<div class="empty-state">Todavía no hay materias. Añade las asignaturas de tu semestre para comenzar.</div>';
   $("#task-subject-options").innerHTML = data.subjects.map((subject) => '<option value="' + escapeHTML(subject.name) + '"></option>').join("");
   const taskQuery = ($("#task-search")?.value || "").trim().toLocaleLowerCase("es-MX");
   const taskFilter = $("#task-filter")?.value || "all";
   const visibleTasks = data.tasks.map((task,index) => ({task,index})).filter(({task}) => taskFilter === "pending" ? !task.done : taskFilter === "done" ? task.done : taskFilter === "high" ? !task.done && task.priority === "Alta" : true).filter(({task}) => !taskQuery || [task.title,task.subject].some(value => String(value || "").toLocaleLowerCase("es-MX").includes(taskQuery)));
   $("#tasks-list").innerHTML = visibleTasks.map(({task,index}) => '<div class="row task-row"><span><b>' + escapeHTML(task.title) + '</b><small>' + escapeHTML(task.subject || "Sin materia") + " · " + escapeHTML(task.date || "Sin fecha") + '</small><small class="task-priority priority-' + escapeHTML((task.priority || "Media").toLowerCase()) + '">Prioridad: ' + escapeHTML(task.priority || "Media") + '</small></span><span><label><input type="checkbox" data-done="' + index + '"' + (task.done ? " checked" : "") + '> Hecha</label> <button type="button" data-edit-task="' + index + '">Editar</button> <button type="button" data-del="' + index + '" aria-label="Eliminar tarea">×</button></span></div>').join("") || "<p>No hay tareas que coincidan con el filtro.</p>";
-  $("#grade-list").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + "</b><span>" + (subject.grade ?? "Sin calificar") + "</span></div>").join("") || "<p>Agrega materias y calificaciones para consultar tu promedio.</p>";
+  $("#grade-list").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + "</b><span>" + (effectiveGrade(subject) === null ? "Sin calificar" : effectiveGrade(subject).toFixed(2)) + "</span></div>").join("") || "<p>Agrega materias y evaluaciones para consultar tu promedio.</p>";
   const monthDate = new Date(today.getFullYear(), today.getMonth(), 1);
   $("#month").textContent = monthDate.toLocaleDateString("es-MX", { month: "long", year: "numeric" });
   const firstDay = (monthDate.getDay() + 6) % 7, days = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
@@ -385,11 +403,47 @@ $("#unam-curriculum").addEventListener("change", (event) => {
   data.planProgress[key] = event.target.checked;
   save(); renderCurriculum();
 });
+function openAssessmentDialog(subjectIndex, assessmentIndex = "") {
+  const form = $("#assessment-form");
+  form.reset();
+  form.elements.subjectIndex.value = String(subjectIndex);
+  form.elements.assessmentIndex.value = assessmentIndex === "" ? "" : String(assessmentIndex);
+  const item = assessmentIndex === "" ? null : data.subjects[subjectIndex]?.assessments?.[Number(assessmentIndex)];
+  $("#assessment-name").value = item?.name || "";
+  $("#assessment-date").value = item?.date || iso(today);
+  $("#assessment-score").value = item?.score ?? "";
+  $("#assessment-weight").value = item?.weight ?? "";
+  $("#assessment-dialog h2").textContent = item ? "Editar evaluación" : "Nueva evaluación";
+  $("#assessment-dialog").showModal();
+}
 $("#subjects-list").addEventListener("click", (event) => {
+  const addAssessment = event.target.closest("[data-add-assessment]");
+  if (addAssessment) { openAssessmentDialog(Number(addAssessment.dataset.addAssessment)); return; }
+  const editAssessment = event.target.closest("[data-edit-assessment]");
+  if (editAssessment) { const [subjectIndex,assessmentIndex] = editAssessment.dataset.editAssessment.split(":").map(Number); openAssessmentDialog(subjectIndex,assessmentIndex); return; }
+  const deleteAssessment = event.target.closest("[data-delete-assessment]");
+  if (deleteAssessment) { const [subjectIndex,assessmentIndex] = deleteAssessment.dataset.deleteAssessment.split(":").map(Number); const items=data.subjects[subjectIndex]?.assessments; if(!items)return; if(!window.confirm("¿Eliminar esta evaluación?"))return; items.splice(assessmentIndex,1); save(); render(); return; }
   const edit = event.target.closest("[data-edit-subject]");
   if (edit) { const index=Number(edit.dataset.editSubject),subject=data.subjects[index],form=$("#subject-form"); if(!subject)return; form.elements.subjectIndex.value=String(index); $("#subject-name").value=subject.name||""; $("#subject-credits").value=subject.credits||8; $("#subject-grade").value=subject.grade??""; $("#subject-dialog h2").textContent="Editar materia"; $("#subject-dialog").showModal(); return; }
   const remove = event.target.closest("[data-delete-subject]");
   if (remove) { const subject=data.subjects[Number(remove.dataset.deleteSubject)]; if(!subject)return; if(!window.confirm('¿Eliminar la materia "'+subject.name+'"? Las tareas asociadas conservarán el nombre escrito.'))return; data.subjects.splice(Number(remove.dataset.deleteSubject),1); save(); render(); }
+});
+$("#cancel-assessment").addEventListener("click", () => $("#assessment-dialog").close());
+$("#assessment-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.target;
+  const subjectIndex = Number(form.elements.subjectIndex.value);
+  const subject = data.subjects[subjectIndex];
+  if (!subject) return;
+  const weightValue = $("#assessment-weight").value;
+  const weight = weightValue === "" ? 0 : Number(weightValue);
+  if (!Array.isArray(subject.assessments)) subject.assessments = [];
+  const existingIndex = form.elements.assessmentIndex.value;
+  const item = {name:$("#assessment-name").value.trim(),date:$("#assessment-date").value,score:Number($("#assessment-score").value),weight};
+  const othersWeight = subject.assessments.reduce((sum,current,index) => sum + (index === Number(existingIndex) ? 0 : Number(current.weight) || 0),0);
+  if (weight > 0 && othersWeight + weight > 100) { alert("La suma de las ponderaciones no puede superar 100%."); return; }
+  if (existingIndex !== "") subject.assessments[Number(existingIndex)] = item; else subject.assessments.push(item);
+  save(); render(); $("#assessment-dialog").close();
 });
 $("#task-search").addEventListener("input", render);
 $("#task-filter").addEventListener("change", render);
