@@ -388,7 +388,7 @@ $("#subject-form").addEventListener("submit", (event) => {
   const grade = $("#subject-grade").value;
   const subject = {name:$("#subject-name").value.trim(),credits:Number($("#subject-credits").value),grade:grade === "" ? null : Number(grade)};
   const subjectIndex = event.target.elements.subjectIndex.value;
-  if (subjectIndex !== "") data.subjects[Number(subjectIndex)] = subject; else data.subjects.push(subject);
+  if (subjectIndex !== "") { const previous = data.subjects[Number(subjectIndex)] || {}; data.subjects[Number(subjectIndex)] = {...previous,...subject,assessments:Array.isArray(previous.assessments) ? previous.assessments : []}; } else data.subjects.push({...subject,assessments:[]});
   save(); render(); $("#subject-dialog").close(); event.target.reset(); $("#subject-dialog h2").textContent="Nueva materia";
 });
 $("#unam-curriculum").addEventListener("change", (event) => {
