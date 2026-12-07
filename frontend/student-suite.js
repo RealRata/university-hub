@@ -7,7 +7,7 @@ const blank=()=>({notes:[],cards:[],budget:0,transactions:[],milestones:{},skill
 let state=read(key(),blank());const save=()=>localStorage.setItem(key(),JSON.stringify(state));
 const workspace=()=>read("uh-data",{profile:{},subjects:[],tasks:[]});
 const money=n=>new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(n||0);
-const nav=$(".sidebar nav"),content=$(".content");if(!nav||!content)return;
+const nav=$(".sidebar nav:not(.rr-app-switcher)"),content=$(".content");if(!nav||!content)return;
 const html=[
 "<section class='view suite-view' id='suite-study'><div class='section-head'><div><h2>Espacio de estudio</h2><p>Apuntes, tarjetas de repaso y concentración.</p></div></div>",
 "<div class='suite-grid two'><article class='panel'><h3>Nuevo apunte</h3><form id='note-form' class='suite-form'><label>Título<input name='title' required maxlength='90'></label><label>Materia<input name='subject' maxlength='70'></label><label>Contenido<textarea name='body' rows='5' required></textarea></label><button class='primary'>Guardar apunte</button></form></article>",
