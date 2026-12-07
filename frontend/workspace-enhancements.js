@@ -31,7 +31,13 @@
     count.textContent=visible+" de "+rows.length+" tareas visibles";
   }
   search.addEventListener("input",apply);filter.addEventListener("change",apply);
-  new MutationObserver(apply).observe(tasks,{childList:true,subtree:true});
-  tasks.addEventListener("change",event=>{if(event.target.matches('input[type="checkbox"][data-done]'))setTimeout(apply,0);});
+  let applyQueued = false;
+  function scheduleApply() {
+    if (applyQueued) return;
+    applyQueued = true;
+    requestAnimationFrame(() => { applyQueued = false; apply(); });
+  }
+  new MutationObserver(scheduleApply).observe(tasks,{childList:true});
+  tasks.addEventListener("change",event=>{if(event.target.matches("input[type=checkbox][data-done]"))scheduleApply();});
   apply();
 })();
