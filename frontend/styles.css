@@ -207,3 +207,23 @@ body.dark .notice{color:var(--muted)}
 
 /* Rendimiento: aplaza el pintado de tarjetas fuera de pantalla. */
 .career-card,.semester-block{content-visibility:auto;contain-intrinsic-size:560px;}
+
+
+/* Barra rápida de tareas visible desde todas las secciones */
+.task-quickbar{position:relative;margin:0 0 20px;padding:13px 16px!important;border-radius:12px;display:grid;grid-template-columns:175px minmax(0,1fr);gap:14px;align-items:center}
+.task-quickbar-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.task-quickbar-head>div{display:grid;gap:3px;min-width:0}
+.task-quickbar-head>div>small{font-size:9px;letter-spacing:.1em;color:var(--accent);font-weight:800}
+.task-quickbar-head>div>strong{font-size:14px}
+.task-quickbar-head>div>span{font-size:10px;color:var(--muted)}
+.task-quickbar-head>button{border:0;background:var(--soft);color:var(--accent);border-radius:7px;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer}
+.task-quickbar-items{display:flex;align-items:stretch;gap:8px;overflow-x:auto;min-width:0;padding:2px 1px 5px;scrollbar-width:thin}
+.quick-task-item{display:flex;align-items:center;gap:8px;flex:0 0 190px;min-width:0;text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);cursor:pointer}
+.quick-task-item:hover{border-color:var(--accent);background:var(--soft)}
+.quick-task-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--accent)}
+.quick-task-copy{display:grid;gap:4px;min-width:0;flex:1}
+.quick-task-copy strong,.quick-task-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quick-task-copy strong{font-size:11px}.quick-task-copy small{font-size:9px;color:var(--muted)}
+.quick-task-arrow{font-size:18px;color:var(--muted)}
+.quick-task-empty{font-size:11px;color:var(--muted);padding:9px 2px}
+@media(max-width:760px){.task-quickbar{grid-template-columns:1fr;gap:8px}.task-quickbar-head{justify-content:space-between}.quick-task-item{flex-basis:170px}}
