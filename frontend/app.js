@@ -273,7 +273,10 @@ function render() {
   $("#subject-summary").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + '</b><span>' + Number(subject.credits) + " créditos · " + (subject.grade ?? "—") + "</span></div>").join("") || "<p>Aún no agregas materias.</p>";
   $("#subjects-list").innerHTML = data.subjects.map((subject) => '<article class="subject-card"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Calificación: " + (subject.grade ?? "Sin calificar") + "</p></article>").join("") || '<div class="empty-state">Todavía no hay materias. Añade las asignaturas de tu semestre para comenzar.</div>';
   $("#task-subject-options").innerHTML = data.subjects.map((subject) => '<option value="' + escapeHTML(subject.name) + '"></option>').join("");
-  $("#tasks-list").innerHTML = data.tasks.map((task,index) => '<div class="row task-row"><span><b>' + escapeHTML(task.title) + '</b><small>' + escapeHTML(task.subject || "Sin materia") + " · " + escapeHTML(task.date || "Sin fecha") + '</small><small class="task-priority priority-' + escapeHTML((task.priority || "Media").toLowerCase()) + '">Prioridad: ' + escapeHTML(task.priority || "Media") + '</small></span><span><label><input type="checkbox" data-done="' + index + '"' + (task.done ? " checked" : "") + '> Hecha</label> <button type="button" data-edit-task="' + index + '">Editar</button> <button type="button" data-del="' + index + '" aria-label="Eliminar tarea">×</button></span></div>').join("") || "<p>No hay tareas registradas.</p>";
+  const taskQuery = ($("#task-search")?.value || "").trim().toLocaleLowerCase("es-MX");
+  const taskFilter = $("#task-filter")?.value || "all";
+  const visibleTasks = data.tasks.map((task,index) => ({task,index})).filter(({task}) => taskFilter === "pending" ? !task.done : taskFilter === "done" ? task.done : taskFilter === "high" ? !task.done && task.priority === "Alta" : true).filter(({task}) => !taskQuery || [task.title,task.subject].some(value => String(value || "").toLocaleLowerCase("es-MX").includes(taskQuery)));
+  $("#tasks-list").innerHTML = visibleTasks.map(({task,index}) => '<div class="row task-row"><span><b>' + escapeHTML(task.title) + '</b><small>' + escapeHTML(task.subject || "Sin materia") + " · " + escapeHTML(task.date || "Sin fecha") + '</small><small class="task-priority priority-' + escapeHTML((task.priority || "Media").toLowerCase()) + '">Prioridad: ' + escapeHTML(task.priority || "Media") + '</small></span><span><label><input type="checkbox" data-done="' + index + '"' + (task.done ? " checked" : "") + '> Hecha</label> <button type="button" data-edit-task="' + index + '">Editar</button> <button type="button" data-del="' + index + '" aria-label="Eliminar tarea">×</button></span></div>').join("") || "<p>No hay tareas que coincidan con el filtro.</p>";
   $("#grade-list").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + "</b><span>" + (subject.grade ?? "Sin calificar") + "</span></div>").join("") || "<p>Agrega materias y calificaciones para consultar tu promedio.</p>";
   const monthDate = new Date(today.getFullYear(), today.getMonth(), 1);
   $("#month").textContent = monthDate.toLocaleDateString("es-MX", { month: "long", year: "numeric" });
@@ -380,6 +383,8 @@ $("#unam-curriculum").addEventListener("change", (event) => {
   data.planProgress[key] = event.target.checked;
   save(); renderCurriculum();
 });
+$("#task-search").addEventListener("input", render);
+$("#task-filter").addEventListener("change", render);
 $("#tasks-list").addEventListener("click", (event) => {
   const edit = event.target.closest("[data-edit-task]");
   if (edit) { openTaskDialog(Number(edit.dataset.editTask)); return; }
