@@ -281,7 +281,7 @@ function render() {
   const quickTasks = pending.slice().sort((a,b) => (a.date || "").localeCompare(b.date || "")).slice(0,6);
   $("#quick-task-count").textContent = pending.length + (pending.length === 1 ? " pendiente" : " pendientes");
   $("#quick-task-items").innerHTML = quickTasks.map((task) => '<button type="button" class="quick-task-item" data-go="tasks"><span class="quick-task-dot"></span><span class="quick-task-copy"><strong>' + escapeHTML(task.title) + '</strong><small>' + escapeHTML(task.subject || "Sin materia") + " · " + escapeHTML(task.date || "Sin fecha") + '</small></span><span class="quick-task-arrow">›</span></button>').join("") || '<span class="quick-task-empty">No tienes tareas pendientes. ¡Vas al día!</span>';
-  $("#subject-summary").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + '</b><span>' + Number(subject.credits) + " créditos · " + (subject.grade ?? "—") + "</span></div>").join("") || "<p>Aún no agregas materias.</p>";
+  $("#subject-summary").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + '</b><span>' + Number(subject.credits) + " créditos · " + (effectiveGrade(subject) === null ? "—" : effectiveGrade(subject).toFixed(2)) + "</span></div>").join("") || "<p>Aún no agregas materias.</p>";
   $("#subjects-list").innerHTML = data.subjects.map((subject,index) => {
     const assessments = Array.isArray(subject.assessments) ? subject.assessments : [];
     const calculated = assessmentAverage(subject);
