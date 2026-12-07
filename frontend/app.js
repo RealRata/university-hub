@@ -287,10 +287,15 @@ function render() {
     const calculated = assessmentAverage(subject);
     const gradeText = calculated === null ? (subject.grade ?? "Sin calificar") : calculated.toFixed(2) + "/10";
     const weightTotal = assessments.reduce((sum,item) => sum + (Number(item.weight) || 0), 0);
-    const history = assessments.length ? '<div class="assessment-history"><strong>Evaluaciones (' + assessments.length + ')</strong>' + assessments.map((item,itemIndex) => '<div class="assessment-row"><span><b>' + escapeHTML(item.name) + '</b><small>' + escapeHTML(item.date || "Sin fecha") + ' · ' + (Number(item.weight) > 0 ? Number(item.weight) + '% del promedio' : 'sin ponderación') + '</small></span><span>' + Number(item.score).toFixed(1) + '/10 <button type="button" data-edit-assessment="' + index + ':' + itemIndex + '" aria-label="Editar evaluación">Editar</button> <button type="button" data-delete-assessment="' + index + ':' + itemIndex + '" aria-label="Eliminar evaluación">×</button></span></div>').join("") + '<small class="assessment-note">' + (weightTotal > 0 ? 'Ponderación registrada: ' + weightTotal + '% · el promedio usa las ponderaciones registradas.' : 'Promedio simple de las evaluaciones registradas.') + '</small></div>' : '<p class="assessment-empty">Aún no hay evaluaciones registradas.</p>';
-    return '<article class="subject-card"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Promedio: " + gradeText + '</p>' + history + '<div class="subject-actions"><button type="button" data-add-assessment="' + index + '">＋ Evaluación</button><button type="button" data-edit-subject="' + index + '">Editar materia</button><button type="button" data-delete-subject="' + index + '">Eliminar</button></div></article>';
+    const weightedCount = assessments.filter(item => Number(item.weight) > 0).length;
+    const unweightedCount = assessments.length - weightedCount;
+    const modeWarning = weightedCount && unweightedCount ? '<small class="assessment-warning">Hay evaluaciones con y sin ponderación. Usa un solo método para que el cálculo sea consistente.</small>' : '';
+    const history = assessments.length ? '<div class="assessment-history"><strong>Evaluaciones (' + assessments.length + ')</strong>' + assessments.map((item,itemIndex) => '<div class="assessment-row"><span><b>' + escapeHTML(item.name) + '</b><small>' + escapeHTML(item.date || "Sin fecha") + ' · ' + (Number(item.weight) > 0 ? Number(item.weight) + '% del promedio' : 'sin ponderación') + '</small></span><span>' + Number(item.score).toFixed(1) + '/10 <button type="button" data-edit-assessment="' + index + ':' + itemIndex + '" aria-label="Editar evaluación">Editar</button> <button type="button" data-delete-assessment="' + index + ':' + itemIndex + '" aria-label="Eliminar evaluación">×</button></span></div>').join("") + '<small class="assessment-note">' + (weightTotal > 0 ? 'Ponderación registrada: ' + weightTotal + '% · falta por evaluar: ' + Math.max(0,100-weightTotal) + '%.' : 'Promedio simple de las evaluaciones registradas.') + '</small>' + modeWarning + '</div>' : '<p class="assessment-empty">Aún no hay evaluaciones registradas.</p>';
+    const simulator = assessments.length ? '<section class="grade-simulator"><strong>Simulador de calificación</strong><div class="simulator-fields"><label>Meta (0–10)<input type="number" min="0" max="10" step=".1" value="8" data-target-grade="' + index + '"></label>' + (weightedCount ? '<span class="simulator-context">Calcula la nota necesaria en el ' + Math.max(0,100-weightTotal) + '% restante.</span>' : '<label>Evaluaciones restantes<input type="number" min="1" max="20" step="1" value="1" data-future-count="' + index + '"></label>') + '</div><p class="simulator-result" data-simulator-result="' + index + '" aria-live="polite">Calculando…</p></section>' : '';
+    return '<article class="subject-card" data-subject-card="' + index + '"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Promedio: " + gradeText + '</p>' + history + simulator + '<div class="subject-actions"><button type="button" data-add-assessment="' + index + '">＋ Evaluación</button><button type="button" data-edit-subject="' + index + '">Editar materia</button><button type="button" data-delete-subject="' + index + '">Eliminar</button></div></article>';
   }).join("") || '<div class="empty-state">Todavía no hay materias. Añade las asignaturas de tu semestre para comenzar.</div>';
   $("#task-subject-options").innerHTML = data.subjects.map((subject) => '<option value="' + escapeHTML(subject.name) + '"></option>').join("");
+  updateGradeSimulators();
   const taskQuery = ($("#task-search")?.value || "").trim().toLocaleLowerCase("es-MX");
   const taskFilter = $("#task-filter")?.value || "all";
   const visibleTasks = data.tasks.map((task,index) => ({task,index})).filter(({task}) => taskFilter === "pending" ? !task.done : taskFilter === "done" ? task.done : taskFilter === "high" ? !task.done && task.priority === "Alta" : true).filter(({task}) => !taskQuery || [task.title,task.subject].some(value => String(value || "").toLocaleLowerCase("es-MX").includes(taskQuery)));
@@ -403,6 +408,43 @@ $("#unam-curriculum").addEventListener("change", (event) => {
   data.planProgress[key] = event.target.checked;
   save(); renderCurriculum();
 });
+function updateGradeSimulators() {
+  $("#subjects-list [data-subject-card]").forEach(card => {
+    const index = Number(card.dataset.subjectCard);
+    const subject = data.subjects[index];
+    const output = card.querySelector("[data-simulator-result]");
+    const targetInput = card.querySelector("[data-target-grade]");
+    if (!subject || !output || !targetInput) return;
+    const target = Number(targetInput.value);
+    if (!Number.isFinite(target) || target < 0 || target > 10) { output.textContent = "Introduce una meta entre 0 y 10."; return; }
+    const items = (subject.assessments || []).filter(item => Number.isFinite(Number(item.score)) && item.score !== "");
+    const weighted = items.filter(item => Number(item.weight) > 0);
+    const unweighted = items.filter(item => !(Number(item.weight) > 0));
+    if (weighted.length && unweighted.length) { output.textContent = "Unifica las ponderaciones: todas las evaluaciones deben tener peso o ninguna."; return; }
+    if (weighted.length) {
+      const used = weighted.reduce((sum,item) => sum + Number(item.weight),0);
+      const remaining = Math.max(0,100-used);
+      const earned = weighted.reduce((sum,item) => sum + Number(item.score)*Number(item.weight),0);
+      if (remaining <= 0) {
+        const finalGrade = earned/100;
+        output.textContent = finalGrade >= target ? "Meta alcanzada: " + finalGrade.toFixed(2) + "/10." : "Ya no queda ponderación disponible; resultado final " + finalGrade.toFixed(2) + "/10.";
+        return;
+      }
+      const needed = (target*100-earned)/remaining;
+      output.textContent = needed <= 0 ? "Ya alcanzaste la meta; puedes obtener 0 en lo restante." : needed > 10 ? "Necesitarías " + needed.toFixed(2) + "/10: la meta ya no es alcanzable." : "Necesitas " + needed.toFixed(2) + "/10 en el " + remaining + "% restante.";
+    } else {
+      const countInput = card.querySelector("[data-future-count]");
+      const future = Math.max(1,Math.min(20,Number(countInput?.value)||1));
+      const current = items.reduce((sum,item)=>sum+Number(item.score),0);
+      const needed = (target*(items.length+future)-current)/future;
+      output.textContent = needed <= 0 ? "Meta alcanzada; puedes obtener 0 en las evaluaciones restantes." : needed > 10 ? "Necesitarías " + needed.toFixed(2) + "/10: la meta ya no es alcanzable." : "Necesitas promediar " + needed.toFixed(2) + "/10 en las " + future + " evaluación(es) restantes.";
+    }
+  });
+}
+$("#subjects-list").addEventListener("input", event => {
+  if (event.target.matches("[data-target-grade], [data-future-count]")) updateGradeSimulators();
+});
+
 function openAssessmentDialog(subjectIndex, assessmentIndex = "") {
   const form = $("#assessment-form");
   form.reset();
