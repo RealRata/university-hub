@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>University Hub</title>
-<link rel="stylesheet" href="styles.css?v=20261207-1">
+<link rel="stylesheet" href="styles.css?v=20261207-2">
 <style id="realrata-shared-workspace">
 .global-workspace-nav{position:fixed;top:0;left:235px;right:0;height:56px;z-index:2147483000;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 26px;background:rgba(16,19,27,.96);border-bottom:1px solid #30394a;color:#edf0f7;font:13px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-sizing:border-box;backdrop-filter:none}
 .global-workspace-nav a{color:#c4cbd6;text-decoration:none}.global-workspace-nav a:hover{color:#9ad8c5}
@@ -19,7 +19,7 @@
 @media(max-width:760px){.global-workspace-nav{left:0}main{padding-top:86px}}
 </style>
 <script>if(new URLSearchParams(location.search).has('embedded'))document.documentElement.classList.add('embedded-app');</script><style>html.embedded-app .global-workspace-nav{display:none!important}html.embedded-app main{padding-top:0!important}</style>
-<link rel="stylesheet" href="../workspace-theme.css?v=20261207-1">
+<link rel="stylesheet" href="../workspace-theme.css?v=20261207-2">
 <script src="../cloud-sync.js" defer></script>
 <style id="rr-task-modal-fix">.rr-task-modal[hidden]{display:none!important}.rr-task-modal{position:fixed!important;inset:0!important;z-index:2147483647!important;display:grid!important;place-items:center!important;padding:20px!important;background:rgba(5,9,16,.78)!important;backdrop-filter:none!important;box-sizing:border-box!important}.rr-task-modal-card{display:grid!important;gap:14px!important;width:min(440px,calc(100vw - 32px))!important;max-height:calc(100vh - 40px)!important;overflow:auto!important;padding:24px!important;border:1px solid #3b4658!important;border-radius:18px!important;background:#1b2330!important;color:#f2f5fa!important;box-shadow:0 24px 80px #0009!important}.rr-task-modal-card label{display:grid!important;gap:7px!important;color:#c0c9d7!important;font-size:13px!important}.rr-task-modal-card input{width:100%!important;min-height:42px!important;padding:10px 12px!important;border:1px solid #465366!important;border-radius:9px!important;background:#111722!important;color:#f5f7fb!important;box-sizing:border-box!important}.rr-task-modal-actions{display:flex!important;gap:10px!important;flex-wrap:wrap!important}.rr-task-modal-actions button{min-height:42px!important;padding:10px 16px!important;border-radius:9px!important;cursor:pointer!important}.rr-task-modal-card h2{margin:0 0 4px!important;color:#f5f7fb!important}</style></head>
 <body class="dark">
@@ -54,6 +54,7 @@
 </nav>
   <header><span>Mi espacio / <b id="crumb">Panel general</b></span><div class="header-actions"><label class="profile-picker"><small>PERFIL ACTIVO</small><select id="profile-select" aria-label="Seleccionar perfil"></select></label><button id="create-profile" class="primary">＋ Nuevo perfil</button><button id="theme" aria-label="Cambiar entre tema claro y oscuro">◐ Tema</button></div></header>
   <div class="content">
+    <section class="task-quickbar panel" aria-label="Barra de tareas"><div class="task-quickbar-head"><div><small>VISTA RÁPIDA</small><strong>Mis tareas</strong><span id="quick-task-count">0 pendientes</span></div><button type="button" data-go="tasks">Ver todas →</button></div><div id="quick-task-items" class="task-quickbar-items"><span class="quick-task-empty">Todavía no tienes tareas. Añade una para verla aquí.</span></div></section>
     <div class="welcome">
       <div><small>UN ESPACIO PARA TU VIDA UNIVERSITARIA</small><h1 id="title">Tu semestre, <em>bajo control.</em></h1><p id="subtitle">Organiza tus materias, pendientes y objetivos en un solo lugar.</p></div>
       <button class="primary" id="new-task" type="button" onclick="document.getElementById('task-dialog').hidden=false">＋ Añadir tarea</button>
@@ -102,7 +103,7 @@
 <dialog id="subject-dialog"><form id="subject-form"><h2>Nueva materia</h2><label>Nombre<input id="subject-name" required></label><label>Créditos<input id="subject-credits" type="number" min="1" value="8"></label><label>Calificación opcional<input id="subject-grade" type="number" min="0" max="10" step=".1"></label><button class="primary">Guardar</button><button type="button" id="cancel-subject">Cancelar</button></form></dialog>
 <dialog id="profile-dialog"><form id="profile-create-form"><h2>Crear perfil universitario</h2><label>Nombre del estudiante<input id="new-profile-name" placeholder="Ej. Alex" required></label><label>Carrera<select id="new-profile-career" required><option value="">Selecciona una carrera</option><optgroup label="Matemáticas, estadística y análisis"><option>Actuaría</option><option>Matemáticas</option><option>Matemáticas Aplicadas</option><option>Estadística</option><option>Ciencia de Datos</option><option>Economía</option><option>Finanzas</option></optgroup><optgroup label="Computación y desarrollo"><option>Ciencias de la Computación</option><option>Informática</option><option>Ingeniería de Software</option><option>Sistemas Computacionales</option><option>Inteligencia Artificial</option><option>Ciberseguridad</option><option>Tecnologías de la Información</option></optgroup><optgroup label="Ingeniería y tecnología"><option>Ingeniería en Computación</option><option>Ingeniería Electrónica</option><option>Ingeniería Eléctrica</option><option>Ingeniería Mecatrónica</option><option>Robótica</option><option>Telecomunicaciones</option></optgroup><option>Otra carrera</option></select></label><label>Semestre<input id="new-profile-semester" type="number" min="1" max="20" value="1"></label><button class="primary">Crear y abrir perfil</button><button type="button" id="cancel-profile">Cancelar</button></form></dialog>
 <script src="unam-plans.js?v=20261125-13" defer></script>
-<script src="app.js?v=20261207-1" defer></script>
-<script src="workspace-enhancements.js?v=20261207-1" defer></script>
+<script src="app.js?v=20261207-2" defer></script>
+<script src="workspace-enhancements.js?v=20261207-2" defer></script>
 </body>
 </html>
