@@ -246,3 +246,13 @@ body.dark .notice{color:var(--muted)}
 .assessment-row button:last-child{color:#c87878}
 .assessment-note{display:block;margin-top:8px}
 .assessment-help{font-size:11px;line-height:1.5;color:var(--muted)}
+
+/* Simulador de calificaciones por asignatura */
+.grade-simulator{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
+.grade-simulator>strong{display:block;font-size:12px;margin-bottom:10px}
+.simulator-fields{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.simulator-fields label{display:grid;gap:5px;font-size:10px;color:var(--muted);min-width:100px}
+.simulator-fields input{width:100%;min-width:90px;padding:7px;font-size:12px}
+.simulator-context{font-size:10px;color:var(--muted);padding:8px 0}
+.simulator-result{margin:9px 0 0!important;font-size:11px!important;font-weight:700;color:var(--accent)!important;line-height:1.5}
+.assessment-warning{display:block;margin-top:8px;color:#b7791f;font-size:10px;line-height:1.5}
