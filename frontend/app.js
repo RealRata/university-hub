@@ -271,7 +271,7 @@ function render() {
   $("#quick-task-count").textContent = pending.length + (pending.length === 1 ? " pendiente" : " pendientes");
   $("#quick-task-items").innerHTML = quickTasks.map((task) => '<button type="button" class="quick-task-item" data-go="tasks"><span class="quick-task-dot"></span><span class="quick-task-copy"><strong>' + escapeHTML(task.title) + '</strong><small>' + escapeHTML(task.subject || "Sin materia") + " · " + escapeHTML(task.date || "Sin fecha") + '</small></span><span class="quick-task-arrow">›</span></button>').join("") || '<span class="quick-task-empty">No tienes tareas pendientes. ¡Vas al día!</span>';
   $("#subject-summary").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + '</b><span>' + Number(subject.credits) + " créditos · " + (subject.grade ?? "—") + "</span></div>").join("") || "<p>Aún no agregas materias.</p>";
-  $("#subjects-list").innerHTML = data.subjects.map((subject) => '<article class="subject-card"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Calificación: " + (subject.grade ?? "Sin calificar") + "</p></article>").join("") || '<div class="empty-state">Todavía no hay materias. Añade las asignaturas de tu semestre para comenzar.</div>';
+  $("#subjects-list").innerHTML = data.subjects.map((subject,index) => '<article class="subject-card"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Calificación: " + (subject.grade ?? "Sin calificar") + '</p><div class="subject-actions"><button type="button" data-edit-subject="' + index + '">Editar</button><button type="button" data-delete-subject="' + index + '">Eliminar</button></div></article>').join("") || '<div class="empty-state">Todavía no hay materias. Añade las asignaturas de tu semestre para comenzar.</div>';
   $("#task-subject-options").innerHTML = data.subjects.map((subject) => '<option value="' + escapeHTML(subject.name) + '"></option>').join("");
   const taskQuery = ($("#task-search")?.value || "").trim().toLocaleLowerCase("es-MX");
   const taskFilter = $("#task-filter")?.value || "all";
@@ -353,7 +353,7 @@ document.addEventListener("click", (event) => {
     openTaskDialog();
   }
 });
-$("#add-subject").addEventListener("click", () => $("#subject-dialog").showModal());
+$("#add-subject").addEventListener("click", () => { const form=$("#subject-form"); form.reset(); form.elements.subjectIndex.value=""; $("#subject-dialog h2").textContent="Nueva materia"; $("#subject-dialog").showModal(); });
 $("#cancel-task").addEventListener("click", closeTaskDialog);
 $("#cancel-subject").addEventListener("click", () => $("#subject-dialog").close());
 $("#task-form").addEventListener("submit", (event) => {
@@ -368,8 +368,10 @@ $("#task-form").addEventListener("submit", (event) => {
 $("#subject-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const grade = $("#subject-grade").value;
-  data.subjects.push({name:$("#subject-name").value,credits:Number($("#subject-credits").value),grade:grade === "" ? null : Number(grade)});
-  save(); render(); $("#subject-dialog").close(); event.target.reset();
+  const subject = {name:$("#subject-name").value.trim(),credits:Number($("#subject-credits").value),grade:grade === "" ? null : Number(grade)};
+  const subjectIndex = event.target.elements.subjectIndex.value;
+  if (subjectIndex !== "") data.subjects[Number(subjectIndex)] = subject; else data.subjects.push(subject);
+  save(); render(); $("#subject-dialog").close(); event.target.reset(); $("#subject-dialog h2").textContent="Nueva materia";
 });
 $("#unam-curriculum").addEventListener("change", (event) => {
   if (event.target.id === "curriculum-semester-filter") {
@@ -382,6 +384,12 @@ $("#unam-curriculum").addEventListener("change", (event) => {
   data.planProgress = data.planProgress || {};
   data.planProgress[key] = event.target.checked;
   save(); renderCurriculum();
+});
+$("#subjects-list").addEventListener("click", (event) => {
+  const edit = event.target.closest("[data-edit-subject]");
+  if (edit) { const index=Number(edit.dataset.editSubject),subject=data.subjects[index],form=$("#subject-form"); if(!subject)return; form.elements.subjectIndex.value=String(index); $("#subject-name").value=subject.name||""; $("#subject-credits").value=subject.credits||8; $("#subject-grade").value=subject.grade??""; $("#subject-dialog h2").textContent="Editar materia"; $("#subject-dialog").showModal(); return; }
+  const remove = event.target.closest("[data-delete-subject]");
+  if (remove) { const subject=data.subjects[Number(remove.dataset.deleteSubject)]; if(!subject)return; if(!window.confirm('¿Eliminar la materia "'+subject.name+'"? Las tareas asociadas conservarán el nombre escrito.'))return; data.subjects.splice(Number(remove.dataset.deleteSubject),1); save(); render(); }
 });
 $("#task-search").addEventListener("input", render);
 $("#task-filter").addEventListener("change", render);
