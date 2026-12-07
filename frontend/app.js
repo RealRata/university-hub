@@ -56,6 +56,9 @@ function renderUnamPlan() {
   box.innerHTML = '<span class="plan-status ' + (exact ? "verified" : "related") + '">' + (exact ? "PLAN OFICIAL IDENTIFICADO" : "CARRERA AFÍN · VERIFICAR EQUIVALENCIA") + '</span><h3>' + escapeHTML(plan.official) + '</h3><p>' + escapeHTML(plan.entity) + '</p><a href="' + plan.url + '" target="_blank" rel="noopener">Abrir documento o ficha oficial ↗</a><p class="plan-note">Confirma plantel, modalidad y versión antes de registrar materias: la UNAM puede ofrecer planes distintos para una misma carrera.</p>';
 }
  
+let careerDirectoryRendered = false;
+let lastCurriculumRenderKey = null;
+
 const emptyWorkspace = (profile = {}) => ({
   profile: { name: profile.name || "", university: "Universidad Nacional Autónoma de México (UNAM)", career: profile.career || "", semester: Number(profile.semester) || 1, approved: 0, total: 0 },
   subjects: [], tasks: [], planProgress: {}, curriculumSemester: "all"
@@ -141,21 +144,24 @@ function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 }
 function renderCareers() {
-  const groups = [...new Set(careerCatalog.map((career) => career.group))];
-  $("#career-list").innerHTML = groups.map((group) => `
-    <section class="career-group">
-      <div class="career-group-heading"><h3>${group}</h3><span>${careerCatalog.filter((career) => career.group === group).length} carreras</span></div>
-      <div class="career-group-grid">${careerCatalog.filter((career) => career.group === group).map((career, index) => `
-        <article class="career-card">
-          <div class="career-number">${String(index + 1).padStart(2, "0")}</div>
-          <h3>${career.name}</h3><p>${career.short}</p>
-          <h4>Áreas de estudio</h4><ul>${career.areas.map((item) => `<li>${item}</li>`).join("")}</ul>
-          <h4>Materias frecuentes</h4><div class="tag-list">${career.subjects.map((item) => `<span>${item}</span>`).join("")}</div>
-          <h4>Habilidades</h4><ul>${career.skills.map((item) => `<li>${item}</li>`).join("")}</ul>
-          <h4>Herramientas</h4><div class="tag-list">${career.tools.map((item) => `<span>${item}</span>`).join("")}</div>
-          <button class="primary choose-career" data-career="${career.name}">Elegir esta carrera</button>
-        </article>`).join("")}</div>
-    </section>`).join("");
+  if (!careerDirectoryRendered) {
+    const groups = [...new Set(careerCatalog.map((career) => career.group))];
+    $("#career-list").innerHTML = groups.map((group) => `
+      <section class="career-group">
+        <div class="career-group-heading"><h3>${group}</h3><span>${careerCatalog.filter((career) => career.group === group).length} carreras</span></div>
+        <div class="career-group-grid">${careerCatalog.filter((career) => career.group === group).map((career, index) => `
+          <article class="career-card">
+            <div class="career-number">${String(index + 1).padStart(2, "0")}</div>
+            <h3>${career.name}</h3><p>${career.short}</p>
+            <h4>Áreas de estudio</h4><ul>${career.areas.map((item) => `<li>${item}</li>`).join("")}</ul>
+            <h4>Materias frecuentes</h4><div class="tag-list">${career.subjects.map((item) => `<span>${item}</span>`).join("")}</div>
+            <h4>Habilidades</h4><ul>${career.skills.map((item) => `<li>${item}</li>`).join("")}</ul>
+            <h4>Herramientas</h4><div class="tag-list">${career.tools.map((item) => `<span>${item}</span>`).join("")}</div>
+            <button class="primary choose-career" data-career="${career.name}">Elegir esta carrera</button>
+          </article>`).join("")}</div>
+      </section>`).join("");
+    careerDirectoryRendered = true;
+  }
   const chosen = careerCatalog.find((career) => career.name === data.profile.career);
   $("#career-home-title").textContent = chosen ? "Tu ruta: " + chosen.name : "Encuentra tu espacio académico";
   $("#career-home-description").textContent = chosen ? chosen.short + " Explora su ruta para organizar tus materias y objetivos." : "Explora carreras relacionadas con matemáticas, estadística, datos, computación e ingeniería tecnológica.";
@@ -166,6 +172,9 @@ function renderCareers() {
 function renderCurriculum() {
   const root = $("#unam-curriculum");
   if (!root) return;
+  const renderKey = JSON.stringify([data.profile.career, data.curriculumSemester || "all", data.planProgress || {}]);
+  if (renderKey === lastCurriculumRenderKey) return;
+  lastCurriculumRenderKey = renderKey;
   const allPlans = window.UNAM_STUDY_PLANS || {};
   const plan = Object.values(allPlans).find((item) => item.career === data.profile.career);
   if (!plan) {
