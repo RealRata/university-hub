@@ -256,3 +256,33 @@ body.dark .notice{color:var(--muted)}
 .simulator-context{font-size:10px;color:var(--muted);padding:8px 0}
 .simulator-result{margin:9px 0 0!important;font-size:11px!important;font-weight:700;color:var(--accent)!important;line-height:1.5}
 .assessment-warning{display:block;margin-top:8px;color:#b7791f;font-size:10px;line-height:1.5}
+
+/* Planificador, metas y estadísticas académicas */
+.planner-form{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:16px 0}
+.planner-form label{display:grid;gap:5px;min-width:130px;flex:1;font-size:11px;color:var(--muted)}
+.planner-form input,.planner-form select{width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text)}
+.weekly-schedule{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:16px}
+.schedule-day{padding:12px;border:1px solid var(--line);border-radius:9px;min-height:90px}
+.schedule-day h3{font-size:12px;margin:0 0 9px}
+.schedule-day>p{font-size:11px}
+.schedule-entry,.goal-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line)}
+.schedule-entry time{font-size:11px;font-weight:700;min-width:42px}
+.schedule-entry span,.goal-row label span{display:grid;gap:3px;flex:1;min-width:0}
+.schedule-entry small,.goal-row small{font-size:10px;color:var(--muted)}
+.schedule-entry button,.goal-row>button,.subject-resource button{border:0;background:transparent;color:var(--muted);cursor:pointer}
+.study-goals-list{margin-top:12px}
+.goal-row label{display:flex;align-items:center;gap:9px;flex:1}
+.goal-row input{accent-color:var(--accent)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.stats-grid article{padding:15px;border:1px solid var(--line);border-radius:9px;background:var(--soft);display:grid;gap:5px}
+.stats-grid strong{font-size:22px}
+.stats-grid small{font-size:10px;color:var(--muted)}
+.subject-notes{margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:8px}
+.subject-notes summary{cursor:pointer;font-size:11px;font-weight:700}
+.subject-notes label{display:grid;gap:6px;margin-top:10px;font-size:10px;color:var(--muted)}
+.subject-notes textarea,.resource-add input{width:100%;padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font:inherit}
+.resource-add{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:8px}
+.resource-add button{border:1px solid var(--line);border-radius:7px;padding:7px;background:var(--surface);color:var(--text);cursor:pointer;font-size:10px}
+.subject-resource{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;font-size:11px}
+.subject-resource a{overflow-wrap:anywhere;color:var(--accent)}
+@media(max-width:650px){.resource-add{grid-template-columns:1fr}.planner-form button{width:100%}}
