@@ -272,6 +272,7 @@ function render() {
   $("#quick-task-items").innerHTML = quickTasks.map((task) => '<button type="button" class="quick-task-item" data-go="tasks"><span class="quick-task-dot"></span><span class="quick-task-copy"><strong>' + escapeHTML(task.title) + '</strong><small>' + escapeHTML(task.subject || "Sin materia") + " · " + escapeHTML(task.date || "Sin fecha") + '</small></span><span class="quick-task-arrow">›</span></button>').join("") || '<span class="quick-task-empty">No tienes tareas pendientes. ¡Vas al día!</span>';
   $("#subject-summary").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + '</b><span>' + Number(subject.credits) + " créditos · " + (subject.grade ?? "—") + "</span></div>").join("") || "<p>Aún no agregas materias.</p>";
   $("#subjects-list").innerHTML = data.subjects.map((subject) => '<article class="subject-card"><small>ASIGNATURA</small><h3>' + escapeHTML(subject.name) + '</h3><p>' + Number(subject.credits) + " créditos · Calificación: " + (subject.grade ?? "Sin calificar") + "</p></article>").join("") || '<div class="empty-state">Todavía no hay materias. Añade las asignaturas de tu semestre para comenzar.</div>';
+  $("#task-subject-options").innerHTML = data.subjects.map((subject) => '<option value="' + escapeHTML(subject.name) + '"></option>').join("");
   $("#tasks-list").innerHTML = data.tasks.map((task,index) => '<div class="row task-row"><span><b>' + escapeHTML(task.title) + '</b><small>' + escapeHTML(task.subject || "Sin materia") + " · " + escapeHTML(task.date || "Sin fecha") + '</small><small class="task-priority priority-' + escapeHTML((task.priority || "Media").toLowerCase()) + '">Prioridad: ' + escapeHTML(task.priority || "Media") + '</small></span><span><label><input type="checkbox" data-done="' + index + '"' + (task.done ? " checked" : "") + '> Hecha</label> <button type="button" data-edit-task="' + index + '">Editar</button> <button type="button" data-del="' + index + '" aria-label="Eliminar tarea">×</button></span></div>').join("") || "<p>No hay tareas registradas.</p>";
   $("#grade-list").innerHTML = data.subjects.map((subject) => '<div class="row"><b>' + escapeHTML(subject.name) + "</b><span>" + (subject.grade ?? "Sin calificar") + "</span></div>").join("") || "<p>Agrega materias y calificaciones para consultar tu promedio.</p>";
   const monthDate = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -328,6 +329,7 @@ function openTaskDialog(taskIndex = null) {
   const form = $("#task-form");
   form.elements.taskIndex.value = taskIndex === null ? "" : String(taskIndex);
   const task = taskIndex === null ? null : data.tasks[taskIndex];
+  if (!task) form.reset();
   $("#task-dialog h2").textContent = task ? "Editar tarea" : "Nueva tarea";
   if (task) { $("#task-title").value = task.title || ""; $("#task-subject").value = task.subject || ""; $("#task-date").value = task.date || ""; $("#task-priority").value = task.priority || "Media"; }
   const date = $("#task-date");
