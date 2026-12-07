@@ -204,3 +204,6 @@ body.dark dialog{background:var(--card);color:var(--text);border-color:var(--lin
 body.dark dialog button:not(.primary){background:var(--soft);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px}
 body.dark a{color:#b4adff}
 body.dark .notice{color:var(--muted)}
+
+/* Rendimiento: aplaza el pintado de tarjetas fuera de pantalla. */
+.career-card,.semester-block{content-visibility:auto;contain-intrinsic-size:560px;}
