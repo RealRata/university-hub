@@ -18,7 +18,8 @@
 ## Fase 2 — Completar experiencia académica
 - [ ] Horario semanal editable.
 - [ ] Exámenes y eventos con recordatorios.
-- [ ] Evaluaciones ponderadas y simulador de calificación necesaria.
+- [x] Registro de evaluaciones ponderadas por materia.
+- [x] Simulador de calificación necesaria para alcanzar una meta, con ponderación restante o número de evaluaciones pendientes.
 - [ ] Notas y recursos por materia.
 - [ ] Planificador de estudio y objetivos semanales.
 - [ ] Estadísticas y gráficas accesibles.
