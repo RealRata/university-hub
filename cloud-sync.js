@@ -1,6 +1,7 @@
 /* RealRata Cloud Sync — Supabase Auth + per-user snapshots */
 (()=>{"use strict";
-const URL="https://qzdovauymyjzvybezvln.supabase.co",KEY="sb_publishable_pfmCe0RIK8Ke1vzvmHWxhw_2NTLao-p",APP="university-hub",KEYS=["uh-profiles","uh-active-profile","uh-data","uh-theme"];\nconst allowed=k=>KEYS.includes(k)||k.startsWith("uh-suite:");
+const URL="https://qzdovauymyjzvybezvln.supabase.co",KEY="sb_publishable_pfmCe0RIK8Ke1vzvmHWxhw_2NTLao-p",APP="university-hub",KEYS=["uh-profiles","uh-active-profile","uh-data","uh-theme"];
+const allowed=k=>KEYS.includes(k)||k.startsWith("uh-suite:");
 const box=document.createElement("section");box.id="rr-cloud-sync";
 box.innerHTML=`<style>
 #rr-cloud-sync{position:fixed;right:18px;bottom:18px;z-index:2147483646;width:min(340px,calc(100vw - 28px));font:13px/1.45 Inter,system-ui,sans-serif;color:#edf2f7}
